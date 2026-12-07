@@ -55,7 +55,10 @@ pesan ditahan, alasannya ditampilkan, dan teks Anda kembali ke kotak ketik; di
 pengaturan Anda bisa memilih untuk mengirimnya tanpa terjemahan saja.
 
 Apa pun yang Anda terima bisa diterjemahkan lewat menu klik kanan pada pesan
-itu, dan jawabannya muncul di kartu di sebelahnya. Kalau terjemahannya pun tidak
+itu, dan jawabannya muncul di kartu di sebelahnya. **Terjemahkan semua di
+bawah**, di menu yang sama, menerjemahkan pesan itu dan setiap pesan di bawahnya
+yang ditulis orang lain, satu layar penuh dalam satu permintaan, lalu menaruh
+tiap terjemahan di bawah pesannya sendiri. Kalau terjemahannya pun tidak
 menolong, karena singkatan, kata yang hanya dipakai di satu negara, atau lelucon
 antara dua orang, **Jelaskan** di menu yang sama menyebut bahasanya, membuka
 singkatannya, dan menjelaskan maksudnya. Yang itu mati sampai Anda menyalakannya
@@ -106,10 +109,12 @@ pertama sedang penuh, kuotanya habis, atau menolak permintaan, terjemahan lewat
 yang berikutnya dengan sendirinya. Kalau yang pertama menolak, sebuah
 pemberitahuan singkat menyebut kenapa, sekali saja dan tidak di setiap pesan.
 
-Kunci Anda tetap di penyimpanan pengelola userscript Anda, dan permintaan keluar
-lewat pengelola, bukan dari halamannya. Pesan orang lain hanya sampai ke
-penyedia Anda saat Anda meminta salah satunya diterjemahkan atau dijelaskan,
-atau selama **Gunakan pesan terbaru sebagai konteks** menyala.
+Kunci Anda tetap di penyimpanan pengelola userscript Anda, terpisah dari
+pengaturan, yang hanya menampilkan empat karakter terakhirnya, dan kunci itu
+hanya dikirim ke penyedianya sendiri. Permintaan keluar lewat pengelola, bukan
+dari halamannya. Pesan orang lain hanya sampai ke penyedia Anda saat Anda
+meminta pesan-pesan itu diterjemahkan atau dijelaskan, atau selama **Gunakan
+pesan terbaru sebagai konteks** menyala.
 
 ## Pemasangan
 

@@ -11,6 +11,18 @@
 import type { Said } from "../ai-translate/core/host";
 import type { Entity } from "./formatted";
 
+/** A message of the chat's, as the core reads it, with the formatting it was written with. */
+export interface Told extends Said {
+    entities: Entity[];
+}
+
+/** A message drawn on the screen now, by where it is. */
+export interface Drawn {
+    chatId: string;
+    id: string;
+    element: Element;
+}
+
 /** A message someone opened the menu on. */
 export interface Shown {
     chatId: string;
@@ -35,12 +47,14 @@ export interface TelegramClient {
     openChat(): string | undefined;
     chatTitle(chatId: string): string | undefined;
     /** The chat's messages, oldest first. */
-    recent(chatId: string): Said[];
+    recent(chatId: string): Told[];
     meId(): string | undefined;
     /** The message under a right click, or nothing when it was not on one. */
     shownAt(target: Element): Shown | undefined;
     /** The person's own messages that are on the screen. */
     ownMessages(): Shown[];
+    /** Every message on the screen, anyone's, without reading what it says. */
+    onScreen(): Drawn[];
     /** A line of ours under a message's text, inside its bubble. */
     putUnder(element: Element, line: HTMLElement): void;
     /** The client's message menu as it is drawn: where items go, how one looks, how it is shut. */

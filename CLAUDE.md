@@ -23,12 +23,18 @@ the chats switched on, and incoming ones from a message's menu.
   and nowhere else: the README carries no disclaimer. The script's `@namespace`
   is this repository, so a manager never takes it for the Discord userscript.
   GPL-3.0-or-later.
-- **Keys and settings stay in the userscript manager's storage**, under
-  `ai-translate-settings`. Builds before the rename kept them under
-  `aiTranslateSettings`: the first read copies them over and leaves the old
-  key as it was, so an older build put back still finds them. No server of
-  ours; requests go from the browser to the provider through
-  `GM_xmlhttpRequest`.
+- **Settings stay in the userscript manager's storage**, under
+  `ai-translate-settings`, and **the API keys beside them, under
+  `ai-translate-keys`**, never in the settings: that storage is the core's
+  vault (`ai-translate/core/vault.ts`), installed by `src/keys.ts`, so the
+  settings page shows a key's last four characters and no more, and Other's
+  key goes only to the server it was saved with. Keys the settings still hold
+  are moved there at start and wiped from them. Builds before the rename kept
+  everything under `aiTranslateSettings`: the first read copies it over and
+  leaves the old key as it was, keys included, so a build from before the
+  rename put back still finds them; one from between the rename and 0.3.0a
+  has to be given its keys again. No server of ours; requests go from the
+  browser to the provider through `GM_xmlhttpRequest`.
 - **Conversation context is off by default**: it sends other people's
   messages. `test/defaults.mjs` names that difference, and every other
   default must match `ai-translate/settings.ts`.
@@ -46,7 +52,7 @@ the chats switched on, and incoming ones from a message's menu.
 
 ## The version
 
-There is one, the plugin's: `ai-translate/core/version.ts`, `0.2.4a` today,
+There is one, the plugin's: `ai-translate/core/version.ts`, `0.3.0a` today,
 read from the submodule when the script is built. It is what a person sees: the
 line under Logs, the early-build line of the feedback form, and what Check for
 updates takes the installed script to be. Nothing here raises it. It moves when
@@ -98,12 +104,13 @@ a dash, the counter.
 | `src/held.ts` | A message held back, offered every second to the boxes of the tabs of the client it was typed in, and to the other client's only once a second has gone by with none of them taking it; only ever to the box of its own chat and forum topic |
 | `src/formatted.ts` | Telegram's entities as the core's marks on the way to the model, and back |
 | `src/menu.ts` | The items in a message's menu, and the card with the answer |
-| `src/learn.ts`, `src/notes.ts` | AI Learn and its Corrections window, and the line of ours under your own messages: a correction, or what you typed |
+| `src/below.ts` | Translate all below: that message and every one under it someone else wrote, in the core's batches, each answer under its own message |
+| `src/learn.ts`, `src/notes.ts` | AI Learn and its Corrections window, and the line of ours under a message: under your own, a correction or what you typed; under someone else's, its translation |
 | `src/composer.ts`, `src/panel.ts` | The chat bar button and the panel behind it: the languages and this chat |
 | `src/settings.ts`, `src/logs.ts`, `src/sheet.ts` | The settings page in the plugin's order, the Logs window with the version under it, and the windows they open in |
 | `src/version.ts`, `src/update.ts` | The version and the header's `@version`; Check for updates, and the order it reads two versions in |
 | `src/feedback.ts` | The source and support links beside the settings title, and the feedback form |
-| `src/host.ts`, `src/storage.ts`, `src/ui.ts`, `src/relay.ts`, `src/icons.ts` | The core's host, settings, the shadow root, word between tabs, the icons |
+| `src/host.ts`, `src/storage.ts`, `src/keys.ts`, `src/ui.ts`, `src/relay.ts`, `src/icons.ts` | The core's host, settings, the keys apart from them, the shadow root, word between tabs, the icons |
 | `src/meta.js` | The userscript header, with `%version%` for the build to fill in |
 | `build.mjs`, `build-counter.json` | The build: header, bundle and counter; the counter and the VERSION it was raised for |
 | `dist/` | The built script and its header on their own, which is what a manager reads to decide whether there is an update |

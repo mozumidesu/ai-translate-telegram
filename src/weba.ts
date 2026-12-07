@@ -16,8 +16,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import type { Said } from "../ai-translate/core/host";
-import type { Shown, TelegramClient } from "./client";
+import type { Shown, TelegramClient, Told } from "./client";
 import type { Entity, Kind } from "./formatted";
 import { giveBack, type Typed } from "./held";
 import { asWritten, Held, planFor, translateOutgoing } from "./outgoing";
@@ -220,6 +219,8 @@ interface Kept {
     text: string;
     entities: Entity[];
     mine: boolean;
+    /** When it was written, in milliseconds: the core leaves out context from long before. */
+    at?: number;
 }
 
 const PER_CHAT = 200;
@@ -245,7 +246,9 @@ function keep(message: any) {
         senderId: message.senderId === undefined ? undefined : String(message.senderId),
         text,
         entities: entitiesOf(message.content.text.entities),
-        mine: !!message.isOutgoing
+        mine: !!message.isOutgoing,
+        // ApiMessage.date, in seconds; an update that leaves it out keeps the one known.
+        at: Number.isFinite(message.date) ? message.date * 1000 : chat.get(id)?.at
     });
 
     if (chat.size > PER_CHAT) chat.delete(Math.min(...chat.keys()));
@@ -368,13 +371,13 @@ export const webA: TelegramClient = {
             ?? undefined;
     },
 
-    recent(chatId): Said[] {
+    recent(chatId): Told[] {
         const mine = webA.meId();
         return [...(messages.get(chatId)?.values() ?? [])]
             .sort((a, b) => a.id - b.id)
             .map(m => {
                 const authorId = m.mine ? mine ?? "me" : m.senderId ?? chatId;
-                return { id: String(m.id), authorId, authorName: names.get(authorId), content: m.text };
+                return { id: String(m.id), authorId, authorName: names.get(authorId), content: m.text, entities: m.entities, at: m.at };
             });
     },
 
@@ -401,6 +404,13 @@ export const webA: TelegramClient = {
         return [...document.querySelectorAll(".Message.own[data-message-id]")]
             .map(element => webA.shownAt(element))
             .filter((shown): shown is Shown => !!shown?.mine);
+    },
+
+    onScreen() {
+        const chatId = chatInHash();
+        return chatId
+            ? [...document.querySelectorAll(".Message[data-message-id]")].map(element => ({ chatId, id: element.getAttribute("data-message-id")!, element }))
+            : [];
     },
 
     // After the text and its time, before whatever else the bubble holds.

@@ -59,9 +59,12 @@ Eingabefeld; in den Einstellungen kannst du stattdessen wählen, sie unübersetz
 zu senden.
 
 Alles, was du bekommst, lässt sich über das Rechtsklickmenü der Nachricht
-übersetzen, und die Antwort erscheint in einer Karte daneben. Wenn selbst die
-Übersetzung nicht weiterhilft, wegen Abkürzungen, eines Wortes, das nur in einem
-Land benutzt wird, oder eines Witzes zwischen zwei Leuten, nennt **Erklären** im
+übersetzen, und die Antwort erscheint in einer Karte daneben. **Alles darunter
+übersetzen** im selben Menü übersetzt diese Nachricht und jede darunter, die
+jemand anderes geschrieben hat, einen Bildschirm voll in einer Anfrage, und
+setzt jede Übersetzung unter ihre eigene Nachricht. Wenn selbst die Übersetzung
+nicht weiterhilft, wegen Abkürzungen, eines Wortes, das nur in einem Land
+benutzt wird, oder eines Witzes zwischen zwei Leuten, nennt **Erklären** im
 selben Menü die Sprache, schreibt die Abkürzungen aus und sagt, was gemeint war.
 Das ist aus, bis du es in den Einstellungen einschaltest.
 
@@ -113,11 +116,12 @@ ablehnt, läuft die Übersetzung von selbst über den nächsten. Hat der erste
 abgelehnt, sagt eine kurze Benachrichtigung, warum, einmal und nicht bei jeder
 Nachricht.
 
-Dein Schlüssel bleibt im Speicher deines Userscript-Managers, und die Anfragen
-laufen über den Manager, nicht von der Seite aus. Die Nachrichten anderer Leute
-erreichen deinen Anbieter nur, wenn du eine davon übersetzen oder erklären
-lässt, oder solange **Letzte Nachrichten als Zusammenhang nutzen** eingeschaltet
-ist.
+Dein Schlüssel bleibt im Speicher deines Userscript-Managers, getrennt von den
+Einstellungen, die nur seine letzten vier Zeichen zeigen, und er geht nur an
+seinen eigenen Anbieter. Die Anfragen laufen über den Manager, nicht von der
+Seite aus. Die Nachrichten anderer Leute erreichen deinen Anbieter nur, wenn du
+sie übersetzen oder erklären lässt, oder solange **Letzte Nachrichten als
+Zusammenhang nutzen** eingeschaltet ist.
 
 ## Installation
 

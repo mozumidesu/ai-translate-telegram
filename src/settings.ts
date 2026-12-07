@@ -12,10 +12,11 @@
 
 import { config, set } from "../ai-translate/core/host";
 import { LOCALES, t } from "../ai-translate/core/locales";
+import { record } from "../ai-translate/core/log";
 import { FREE_MODELS } from "../ai-translate/core/providers";
 import {
-    baseUrlOf, canRemove, checkKey, emptySlot, keyHeading, keyOf, modelOf, MOST_SLOTS, NONE, OTHER, PROVIDERS, providerLabel,
-    readSlots, type Slot, slotName, writeSlots
+    baseUrlOf, canRemove, checkKey, dropKey, emptySlot, hasKey, keyHeading, keyHint, keyNeedsAddress, keySavedElsewhere, modelOf,
+    MOST_SLOTS, NONE, OTHER, pruneKeys, PROVIDERS, providerLabel, readSlots, type Slot, slotName, storeKey, writeSlots
 } from "../ai-translate/core/slots";
 import { headerLinks } from "./feedback";
 import { correctionsRow } from "./learn";
@@ -204,10 +205,34 @@ function eye(shown: boolean) {
     return svg;
 }
 
+/** A cross with no text of its own: its name is the button's label. */
+function cross() {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", "15");
+    svg.setAttribute("height", "15");
+    svg.setAttribute("aria-hidden", "true");
+
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("stroke", "currentColor");
+    path.setAttribute("stroke-width", "2");
+    path.setAttribute("stroke-linecap", "round");
+    path.setAttribute("d", "M6 6 18 18M18 6 6 18");
+    svg.append(path);
+    return svg;
+}
+
 /** The providers, in order: one to ask and up to four behind it (ai-translate/ui/Providers.tsx). */
 function providers() {
     const list = document.createElement("div");
     list.className = "field providers";
+
+    /**
+     * A key being typed or pasted, by slot, until it is saved. A saved key is
+     * never put back into the field: the field shows its last four characters.
+     * Other's waits here for its address, which it is bound to.
+     */
+    const drafts: Record<string, string> = {};
 
     const draw = () => {
         const slots = readSlots();
@@ -216,8 +241,35 @@ function providers() {
         const save = (next: Slot[]) => {
             writeSlots(next);
             draw();
+            // A backup taken away takes its key with it.
+            void pruneKeys(next).catch(() => undefined);
         };
         const change = (at: number, make: (slot: Slot) => Slot) => save(slots.map((slot, i) => (i === at ? make(slot) : slot)));
+
+        /** The slot's keys as the settings now hold them, once the key store has its say. */
+        const replace = (id: string, made: Slot) => save(readSlots().map(slot => (slot.id === id ? { ...slot, keys: made.keys } : slot)));
+
+        /** Saves the typed key, which is also when the provider is asked about it. One the manager refused stays typed. */
+        const commit = async (slot: Slot) => {
+            const typed = drafts[slot.id] ?? "";
+            if (!typed.trim() || keyNeedsAddress(slot)) return;
+
+            try {
+                const made = await storeKey(slot, typed);
+                delete drafts[slot.id];
+                replace(slot.id, made);
+            } catch (e) {
+                record("error", "keys", "the userscript manager did not save the key", String(e));
+            }
+        };
+
+        const remove = async (slot: Slot) => {
+            try {
+                replace(slot.id, await dropKey(slot));
+            } catch (e) {
+                record("error", "keys", "the userscript manager did not forget the key", String(e));
+            }
+        };
 
         slots.forEach((slot, at) => {
             const first = at === 0;
@@ -257,12 +309,18 @@ function providers() {
 
                 const key = document.createElement("input");
                 key.type = "password";
-                key.value = keyOf(slot);
-                key.placeholder = t("apiKey.desc");
+                key.value = drafts[slot.id] ?? "";
+                key.placeholder = hasKey(slot) ? t("apiKey.saved", { end: `••••${keyHint(slot)}` }) : t("apiKey.desc");
                 key.spellcheck = false;
                 key.autocomplete = "off";
+                key.oninput = () => {
+                    drafts[slot.id] = key.value;
+                };
                 // Committed when the field is left, which is also when the provider is asked about it.
-                key.onchange = () => change(at, s => ({ ...s, keys: { ...s.keys, [s.provider]: key.value } }));
+                key.onchange = () => {
+                    drafts[slot.id] = key.value;
+                    void commit(slot);
+                };
 
                 const show = document.createElement("button");
                 show.type = "button";
@@ -278,11 +336,27 @@ function providers() {
                 };
 
                 keyRow.append(key, show);
+
+                if (hasKey(slot) && !drafts[slot.id]) {
+                    const forget = document.createElement("button");
+                    forget.type = "button";
+                    forget.className = "sign";
+                    forget.title = t("apiKey.remove");
+                    forget.setAttribute("aria-label", t("apiKey.remove"));
+                    forget.append(cross());
+                    forget.onclick = () => void remove(slot);
+                    keyRow.append(forget);
+                }
+
                 block.append(keyRow);
 
                 // Empty until the provider has said something, and red only for a key it calls wrong.
                 const refused = hint();
                 block.append(refused);
+
+                // Other's key saved for another server goes nowhere else, so it is asked for again.
+                const elsewhere = keySavedElsewhere(slot);
+                if (elsewhere && !drafts[slot.id]) block.append(hint(t("apiKey.elsewhere", { host: elsewhere })));
 
                 if (slot.provider === OTHER) {
                     const urlLabel = document.createElement("label");
@@ -293,7 +367,11 @@ function providers() {
                     url.type = "text";
                     url.value = baseUrlOf(slot);
                     url.spellcheck = false;
-                    url.onchange = () => change(at, s => ({ ...s, baseUrls: { ...s.baseUrls, [s.provider]: url.value } }));
+                    url.onchange = () => {
+                        change(at, s => ({ ...s, baseUrls: { ...s.baseUrls, [s.provider]: url.value } }));
+                        // A key typed before the address was waiting for it.
+                        if (drafts[slot.id]?.trim()) void commit(readSlots()[at] ?? slot);
+                    };
                     // Under the field rather than in it, where typing would hide the one line that says what Other takes.
                     block.append(url, hint(t("baseUrl.desc")));
                 }
@@ -314,7 +392,7 @@ function providers() {
                 suggestions.id = `ai-translate-models-${slot.id}`;
                 model.setAttribute("list", suggestions.id);
                 // What the list says about itself, in the core's words for each outcome (ui/ModelPicker.tsx).
-                const listNote = hint(keyOf(slot) ? t("model.desc") : t("model.needKey"));
+                const listNote = hint(hasKey(slot) ? t("model.desc") : t("model.needKey"));
                 block.append(suggestions, model, listNote);
                 void offerModels(slot, suggestions, refused, listNote);
             }
@@ -347,6 +425,7 @@ function providers() {
         });
     };
 
+    // What the key store holds is known from the start, and kept up to date with other tabs (keys.ts).
     draw();
     return list;
 }
@@ -359,7 +438,7 @@ function providers() {
  * under the model list follows the same verdict, as the core's model picker does.
  */
 async function offerModels(slot: Slot, list: HTMLDataListElement, refused: HTMLElement, note: HTMLElement) {
-    if (!keyOf(slot)) return;
+    if (!hasKey(slot)) return;
 
     const { verdict, notAKey, models } = await checkKey(slot);
     // Other by the host of its address, "openrouter.ai did not accept this key", as the core names it.

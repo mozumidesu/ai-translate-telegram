@@ -61,5 +61,5 @@ export function fakeProvider() {
     return provider;
 }
 
-/** Lets every promise and timer that is ready run. */
-export const settle = (ms = 30) => new Promise(done => setTimeout(done, ms));
+/** Lets every promise and timer that is ready run, a first translation's included: the core takes some 40ms over its first. */
+export const settle = (ms = 100) => new Promise(done => setTimeout(done, ms));

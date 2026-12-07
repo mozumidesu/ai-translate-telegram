@@ -54,11 +54,13 @@ nhắn đã dịch. Gạch chân là thứ duy nhất bị bỏ. Nếu dịch kh
 đặt bạn có thể chọn gửi nó đi mà không dịch.
 
 Bất cứ thứ gì bạn nhận đều có thể dịch từ menu chuột phải trên tin nhắn, và câu
-trả lời hiện trong một thẻ bên cạnh. Khi ngay cả bản dịch cũng không giúp bạn
-hiểu, vì viết tắt, vì một từ chỉ dùng ở một nước hay một câu đùa riêng của hai
-người, **Giải thích** trong cùng menu đó sẽ gọi tên ngôn ngữ, mở các chữ viết
-tắt ra và nói ý người ta muốn nói là gì. Cái đó tắt cho đến khi bạn bật trong
-phần cài đặt.
+trả lời hiện trong một thẻ bên cạnh. **Dịch tất cả bên dưới** trong cùng menu đó
+dịch tin nhắn ấy và mọi tin nhắn người khác viết bên dưới nó, mỗi màn hình trong
+một yêu cầu, rồi đặt mỗi bản dịch dưới đúng tin nhắn của nó. Khi ngay cả bản
+dịch cũng không giúp bạn hiểu, vì viết tắt, vì một từ chỉ dùng ở một nước hay
+một câu đùa riêng của hai người, **Giải thích** trong cùng menu đó sẽ gọi tên
+ngôn ngữ, mở các chữ viết tắt ra và nói ý người ta muốn nói là gì. Cái đó tắt
+cho đến khi bạn bật trong phần cài đặt.
 
 Bật **Dùng các tin nhắn gần đây làm ngữ cảnh** thì vài tin nhắn gần nhất của
 cuộc trò chuyện sẽ đi kèm mỗi yêu cầu, nên một câu "ừ" trống trơn hay "không dán
@@ -105,10 +107,11 @@ thứ nhất quá tải, hết hạn mức hoặc từ chối yêu cầu, bản 
 tiếp. Nếu cái thứ nhất từ chối, một thông báo ngắn nói vì sao, chỉ một lần chứ
 không phải mỗi tin nhắn.
 
-Khóa của bạn nằm trong bộ nhớ của trình quản lý userscript, và các yêu cầu đi ra
-qua trình quản lý, không phải từ trang web. Tin nhắn của người khác chỉ đến nhà
-cung cấp của bạn khi bạn yêu cầu dịch hay giải thích một tin, hoặc khi **Dùng
-các tin nhắn gần đây làm ngữ cảnh** đang bật.
+Khóa của bạn nằm trong bộ nhớ của trình quản lý userscript, tách khỏi phần cài
+đặt, nơi chỉ hiện bốn ký tự cuối của nó, và chỉ được gửi đến đúng nhà cung cấp
+của nó. Các yêu cầu đi ra qua trình quản lý, không phải từ trang web. Tin nhắn
+của người khác chỉ đến nhà cung cấp của bạn khi bạn yêu cầu dịch hay giải thích
+chúng, hoặc khi **Dùng các tin nhắn gần đây làm ngữ cảnh** đang bật.
 
 ## Cài đặt
 

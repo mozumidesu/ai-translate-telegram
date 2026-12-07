@@ -20,8 +20,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import type { Said } from "../ai-translate/core/host";
-import type { Shown, TelegramClient } from "./client";
+import type { Shown, TelegramClient, Told } from "./client";
 import type { Entity, Kind } from "./formatted";
 import { giveBack, type Typed } from "./held";
 import { asWritten, Held, planFor, translateOutgoing } from "./outgoing";
@@ -318,7 +317,7 @@ export const webK: TelegramClient = {
 
     chatTitle: chatId => nameOfPeer(peerIdOf(chatId)),
 
-    recent(chatId): Said[] {
+    recent(chatId): Told[] {
         const peerId = peerIdOf(chatId);
         const stored = page.apiManagerProxy?.mirrors?.messages?.[`${peerId}_history`] ?? {};
         const me = webK.meId();
@@ -329,7 +328,12 @@ export const webK: TelegramClient = {
             .map(m => {
                 const from = m.fromId ?? peerId;
                 const authorId = m.pFlags?.out ? me ?? "me" : chatIdOf(from);
-                return { id: String(m.mid), authorId, authorName: nameOfPeer(Number(from)), content: m.message };
+                // The layer's date, in seconds.
+                const at = Number.isFinite(m.date) ? m.date * 1000 : undefined;
+                return {
+                    id: String(m.mid), authorId, authorName: nameOfPeer(Number(from)), content: m.message,
+                    entities: entitiesOf(m.totalEntities ?? m.entities), at
+                };
             });
     },
 
@@ -365,6 +369,11 @@ export const webK: TelegramClient = {
         return [...document.querySelectorAll(".bubble.is-out[data-mid]")]
             .map(bubble => webK.shownAt(bubble))
             .filter((shown): shown is Shown => !!shown?.mine);
+    },
+
+    onScreen() {
+        return [...document.querySelectorAll<HTMLElement>(".bubble[data-mid][data-peer-id]")]
+            .map(bubble => ({ chatId: chatIdOf(bubble.dataset.peerId!), id: bubble.dataset.mid!, element: bubble }));
     },
 
     // The bubble's .message holds the text, then the time; the line goes after both.

@@ -13,7 +13,7 @@ with a reply keyboard, any will do.
 1. Install Tampermonkey, then open
    `https://github.com/mozumidesu/ai-translate-telegram/raw/main/dist/ai-translate.user.js`.
    The manager shows **AI Translate**, "Unofficial." in the description,
-   the plugin's version with the build counter after it (0.2.4a.18, say),
+   the plugin's version with the build counter after it (0.3.0a.20, say),
    and offers to install. Install. With an earlier build
    already installed, the manager's own update check (Tampermonkey:
    Utilities, Check for userscript updates) offers this one instead. A copy
@@ -27,6 +27,12 @@ with a reply keyboard, any will do.
    switched on are all still there. In Tampermonkey, the script's Storage
    tab now has `ai-translate-settings` beside the old `aiTranslateSettings`,
    which is left as it was.
+   From 0.3.0a.20 the keys are kept apart from the settings. Update a copy
+   that had a key and reload Telegram: the Storage tab has `ai-translate-keys`
+   with the key in it, `ai-translate-settings` no longer has it, and the old
+   `aiTranslateSettings` is still as it was. Messages still go translated with
+   no key typed again, and Logs has a "keys" line saying they are kept by the
+   userscript manager, apart from the settings, and how many moved.
 2. Open `https://web.telegram.org/k/`, sign in. No notice appears, not
    while signing in and not after: wait a minute on the chat list, then
    reload the page and wait again. Nothing is said until you do something.
@@ -47,8 +53,11 @@ with a reply keyboard, any will do.
    messages as context, translation exceptions, extra style instructions,
    the backslash Help), **Appearance** (Interface language), and Logs at the
    foot. Pick Groq, paste the key with a space after it, leave the model.
-   Leave the field: the space is gone, there is no red line under the key,
-   and Logs has a "key check" line saying the key was accepted. Typing in any field stays there: Telegram's chat box
+   Leave the field: it empties and says "Key saved: ••••" and the key's last
+   four characters, a cross stands beside it, there is no red line under the
+   key, and Logs has a "key check" line saying the key was accepted. The key
+   is never shown again, not even with the eye: the eye shows only a key
+   being typed. Typing in any field stays there: Telegram's chat box
    does not take the keys, and Escape shuts only the window. With a VPN
    that Groq turns away (a bare 403 "Forbidden"), the same key gets a plain
    line, not a red one, saying the network or region was refused, and the
@@ -58,11 +67,16 @@ with a reply keyboard, any will do.
    from z.ai. Pick Other, the last in the list: under its address field a
    line says it takes any OpenAI-compatible API, with two examples. Give it
    `https://api.openai.com/v1` and any word as the key: the red line says
-   api.openai.com did not accept this key. Pick Groq again; its key is still
-   there.
+   api.openai.com did not accept this key. Change the address to
+   `https://openrouter.ai/api/v1`: the key field asks for a key again, a line
+   says the saved key is for api.openai.com, and nothing is sent to
+   openrouter.ai. Put the first address back: the key is there again. Pick
+   Groq again; its key is still saved, by its last four characters. Press the
+   cross beside it: the field asks for a key, and a message sent in a
+   switched-on chat says there is none. Paste it again.
 4. Under Logs, one quiet line: "AI Translate · " and the plugin's version,
-   without the build counter: 0.2.4a, where the manager's dashboard, column
-   Version, shows 0.2.4a.18.
+   without the build counter: 0.3.0a, where the manager's dashboard, column
+   Version, shows 0.3.0a.20.
    Press Logs: a window opens over the settings with Copy, Save .txt and
    Clear. Escape shuts it and leaves the settings; Escape again shuts them,
    and the chat stays open.
@@ -115,6 +129,23 @@ with a reply keyboard, any will do.
    second. Then turn context on and repeat: the same.
 3. Turn on *Add AI Explain to the right-click menu* on the settings page; the
    menu now has **AI Explain** too, which names the language and explains it.
+4. Translate all below. Have the second account send three short messages
+   in a row, and write one of your own between them. Right-click the first
+   of the three: **Translate all below** is right after **AI Translate**.
+   Choose it: within a few seconds each of the three has its translation
+   under its text, inside the bubble, with "Translated from …" and *Hide*;
+   yours has none. Logs shows one request for the three, not three. Scroll
+   away and back, open another chat and come back: the lines are still
+   there. Right-click the first again: the item is gone, every message below
+   is translated. Press *Hide* under one: it goes and stays gone. **AI
+   Translate** on one of them now answers at once. On the last message of a
+   chat, or with only one message of someone else's below, the item is not
+   offered.
+5. "You" in a one-to-one chat. Set *My grammatical gender* to female and
+   "Translate incoming messages into" to Russian. Have the second account
+   write, in a chat with you alone, "you were right". Translate it: "ты была
+   права", not "был". In a group, the same message is left to the model as
+   before.
 
 ## 6. AI Learn ★
 

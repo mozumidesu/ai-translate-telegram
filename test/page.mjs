@@ -246,6 +246,10 @@ check("Web K: a message typed in a chat that is on goes translated, its bold kep
         const { args } = __k.calls.find(c => c.payload.method === "sendText").payload;
         return [args[0].text, args[0].entities];
     }), ["look at this", [{ _: "messageEntityBold", offset: 8, length: 4 }]]);
+check("Web K: the key the settings held was moved apart at start, under its slot and provider, and wiped from the settings",
+    await k.evaluate(() => [__gm.store["ai-translate-keys"]?.["groq:groq"]?.key, __gm.store["ai-translate-settings"].groqApiKey]), ["test-key", ""]);
+check("Web K: and the message went to the provider with it",
+    await k.evaluate(() => __gm.requests.find(r => r.url.endsWith("/chat/completions"))?.headers.Authorization), "Bearer test-key");
 
 await k.evaluate(() => {
     __gm.reply = () => "[ru] look at this";
@@ -477,10 +481,17 @@ async function panelVerdicts(page, name) {
 await k.evaluate(([url, body]) => { __gm.routes[url] = () => [401, body]; },
     [MODELS, `{"error":{"message":"Invalid API Key","type":"invalid_request_error","code":"invalid_api_key"}}`]);
 await pasteKey(k, PASTED_KEY + " \u200b\r\n");
-check("Web K: a key pasted with a space, a zero-width space and a line break is shown clean",
-    await k.evaluate(selector => __ours().querySelector(selector).value, KEY_FIELD), PASTED_KEY);
-check("Web K: and saved clean in the manager's storage",
-    await k.evaluate(() => JSON.parse(__gm.store["ai-translate-settings"].providerSlots)[0].keys.groq), PASTED_KEY);
+const keyField = page => page.evaluate(selector => {
+    const field = __ours().querySelector(selector);
+    return [field.value, field.placeholder];
+}, KEY_FIELD);
+const SAVED_KEY = `Key saved: ••••${PASTED_KEY.slice(-4)}. Paste a new one to replace it.`;
+const NO_KEY = "Your key for the provider selected above";
+check("Web K: a pasted key is never put back in the field, which says it is saved by its last four characters",
+    await keyField(k), ["", SAVED_KEY]);
+check("Web K: saved clean, with a space, a zero-width space and a line break taken out, apart from the settings",
+    await k.evaluate(() => [__gm.store["ai-translate-keys"]["groq:groq"].key, JSON.parse(__gm.store["ai-translate-settings"].providerSlots)[0].keys]),
+    [PASTED_KEY, {}]);
 check("Web K: Groq's answer to a wrong key is a red line under it",
     await waitOurs(k, UNDER_KEY, WRONG_KEY) && await underKey(k), { text: WRONG_KEY, red: true });
 check("Web K: and the key went out as Bearer and the key, nothing after it",
@@ -510,7 +521,34 @@ check("Web K: a key that address turns down is named by its host, in red",
     await waitOurs(k, UNDER_KEY, "openrouter.ai did not accept this key.") && await underKey(k), { text: "openrouter.ai did not accept this key.", red: true });
 check("Web K: asked of the address it was given", await k.evaluate(url => __gm.requests.some(r => r.url === url), OTHER_MODELS), true);
 await k.evaluate(url => { delete __gm.routes[url]; }, OTHER_MODELS);
+const setAddress = async (page, value) => (await settled(page), page.evaluate(([selector, value]) => {
+    const field = __ours().querySelector(selector);
+    field.value = value;
+    field.dispatchEvent(new Event("change", { bubbles: true }));
+}, [ADDRESS_FIELD, value]));
+const slotHints = page => ours(page, '.sheet[data-name="settings"] .providers .slot .hint');
+check("Web K: Other's key is kept bound to the server it was saved for",
+    await k.evaluate(() => Object.values(__gm.store["ai-translate-keys"]).find(saved => saved.provider === "openai")?.baseUrl), "https://openrouter.ai/api/v1");
+const asksBefore = await k.evaluate(() => __gm.requests.length);
+await setAddress(k, "https://api.openai.com/v1");
+check("Web K: with another server's address, the key is not sent there: the field asks for it again, and says whose it is",
+    [await keyField(k), (await slotHints(k)).includes("The saved key is for openrouter.ai. Paste it again to use it with this address.")],
+    [["", NO_KEY], true]);
+check("Web K: and nothing went to the new address", await k.evaluate(before => __gm.requests.slice(before).map(r => r.url), asksBefore), []);
+await setAddress(k, "https://openrouter.ai/api/v1/");
+check("Web K: back on the same server, the key is there again", [await keyField(k), (await slotHints(k)).some(line => line.startsWith("The saved key is for"))],
+    [["", SAVED_KEY], false]);
 await chooseProvider(k, "groq");
+
+const REMOVE = '.sheet[data-name="settings"] .providers .slot .keyrow button[aria-label="Remove the key"]';
+check("Web K: a saved key has a cross beside it, named for what it does",
+    await k.evaluate(selector => __ours().querySelectorAll(selector).length, REMOVE), 1);
+await clickOurs(k, REMOVE);
+check("Web K: pressed, the key is forgotten, and the field asks for one",
+    [await keyField(k), await k.evaluate(() => "groq:groq" in __gm.store["ai-translate-keys"]), await k.evaluate(selector => __ours().querySelectorAll(selector).length, REMOVE)],
+    [["", NO_KEY], false, 0]);
+await pasteKey(k, PASTED_KEY);
+await settled(k);
 
 check("Web K: under Logs, the version: the plugin's, which is the core's, with no build counter",
     await ours(k, ".logs .hint"), [`AI Translate · ${coreVersion()}`]);
@@ -724,8 +762,8 @@ check("Web K: AI Learn: English typed in a chat that translates into English goe
 const learnt = await k.evaluate(() => __k.drawSent());
 const learntAt = `.bubble[data-mid="${learnt}"]`;
 await waitNote(k, learntAt);
-check("Web K: AI Learn: under it, only here, what a native speaker would have written, the changed word marked",
-    await noteUnder(k, learntAt), ["a native speaker would write: Shall we meet tomorrow at noon", ["at"], '"at noon", not "in noon"']);
+check("Web K: AI Learn: under it, only here, what a native speaker would have written, the changed word marked, the writer's lower case kept",
+    await noteUnder(k, learntAt), ["a native speaker would write: shall we meet tomorrow at noon", ["at"], '"at noon", not "in noon"']);
 check("Web K: inside the bubble, after the text and its time",
     await k.evaluate(s => document.querySelector(`${s} .message`).lastElementChild.tagName, learntAt), "AI-TRANSLATE-NOTE");
 await k.evaluate(mid => __k.redraw(mid), learnt);
@@ -757,7 +795,7 @@ check("Web K: and lists it: what you wrote, the native version with the change m
     await k.evaluate(() => {
         const entry = __ours().querySelector('.sheet[data-name="corrections"] .kept');
         return [...entry.querySelectorAll("p")].slice(0, 3).map(p => p.textContent).concat([[...entry.querySelectorAll(".fixed")].map(f => f.textContent)]);
-    }), ["shall we meet tomorrow in noon?", "Shall we meet tomorrow at noon", '"at noon", not "in noon"', ["at"]]);
+    }), ["shall we meet tomorrow in noon?", "shall we meet tomorrow at noon", '"at noon", not "in noon"', ["at"]]);
 await clickOurs(k, '.sheet[data-name="corrections"] .button');
 check("Web K: Clear empties it", await ours(k, '.sheet[data-name="corrections"] .kept-empty'), ["Nothing yet."]);
 check("Web K: Corrections is as wide as Discord's default modal, 480px", await widthOf(k, "corrections"), 480);
@@ -823,7 +861,105 @@ check("Web K: in bold where you made it bold",
 
 await k.evaluate(() => __gm.change("showOriginal", false));
 check("Web K: switched off, the line goes", await k.waitForFunction(s => !document.querySelector(`${s} ai-translate-note`), shownAt, { timeout: 3000 }).then(() => true, () => false), true);
-check("Web K: and AI Learn's stays", await noteUnder(k, learntAt).then(n => n?.[0]), "a native speaker would write: Shall we meet tomorrow at noon");
+check("Web K: and AI Learn's stays", await noteUnder(k, learntAt).then(n => n?.[0]), "a native speaker would write: shall we meet tomorrow at noon");
+
+// --- Translate all below, in Web K
+
+/** The translation under a message: what it says, and the line under it with its language and Hide. */
+const translationUnder = (page, selector) => page.evaluate(selector => {
+    const line = __shadow(document.querySelector(`${selector} ai-translate-note`))?.querySelector(".translation");
+    return line ? [line.querySelector("[dir]").textContent, line.querySelector(".from").textContent] : undefined;
+}, selector);
+const waitTranslation = (page, selector) => page.waitForFunction(
+    selector => __shadow(document.querySelector(`${selector} ai-translate-note`))?.querySelector(".translation"), selector, { timeout: 5000 }
+).then(() => true, () => false);
+/** A model that knows these lines in English, asked about one message or several under their numbered headers. */
+const answerIn = (page, english) => page.evaluate(english => {
+    __gm.reply = text => (/^=== 1\b/.test(text)
+        ? text.split("\n").map(line => (/^=== \d+/.test(line) ? line : `[ru] ${english[line] ?? line}`)).join("\n")
+        : `[ru] ${english[text] ?? "translated"}`);
+}, english);
+/** The labels of our items in the client's message menu, opened on `selector`. */
+const menuOn = async (page, selector) => {
+    await page.click(selector, { button: "right" });
+    await page.waitForSelector(".ai-translate-item", { timeout: 5000 });
+    return page.evaluate(() => [...document.querySelectorAll(".ai-translate-item")]
+        .map(item => (item.querySelector(".btn-menu-item-text") ?? item).textContent));
+};
+const pick = (page, label) => page.evaluate(label => [...document.querySelectorAll(".ai-translate-item")]
+    .find(item => (item.querySelector(".btn-menu-item-text") ?? item).textContent === label).click(), label);
+const BELOW_FROM = "Translated from Russian · Hide";
+
+await answerIn(k, { "кто-нибудь читал новую книгу?": "has anyone read the new book?", "я начала вчера вечером": "I started it last night", "мне нравится начало": "I like the beginning" });
+await k.evaluate(() => {
+    __k.peers[5002] = { _: "user", id: 5002, first_name: "Kaii" };
+    for (const [mid, from, message] of [[4410, 5001, "кто-нибудь читал новую книгу?"], [4411, 5002, "я начала вчера вечером"], [4412, 4242, "я ещё нет"], [4413, 5001, "мне нравится начало"]]) {
+        __k.history[mid] = { _: "message", mid, peerId: -1234567890, fromId: from, message, date: 1765000000 + mid, pFlags: from === 4242 ? { out: true } : {} };
+        const bubble = document.createElement("div");
+        bubble.className = from === 4242 ? "bubble is-out" : "bubble";
+        bubble.dataset.mid = mid;
+        bubble.dataset.peerId = -1234567890;
+        bubble.innerHTML = '<div class="bubble-content-wrapper"><div class="bubble-content"><div class="message"></div></div></div>';
+        document.querySelector(".bubbles").append(bubble);
+        __k.redraw(mid);
+    }
+});
+check("Web K: Translate all below comes right after AI Translate, on a message with two of someone else's below it",
+    await menuOn(k, ".bubble[data-mid='4410']"), ["AI Translate", "Translate all below", "AI Explain"]);
+const askedBefore = await k.evaluate(() => __gm.asked.length);
+await pick(k, "Translate all below");
+check("Web K: choosing it shuts the menu", await k.evaluate(() => !document.getElementById("bubble-contextmenu")), true);
+await waitTranslation(k, ".bubble[data-mid='4413']");
+check("Web K: the three messages that are someone else's went in one request, each under its header with who wrote it, your own left out",
+    await k.evaluate(before => __gm.asked.slice(before), askedBefore),
+    ["=== 1, by Hoshi ===\nкто-нибудь читал новую книгу?\n=== 2, by Kaii ===\nя начала вчера вечером\n=== 3, by Hoshi ===\nмне нравится начало"]);
+check("Web K: and each translation is under its own message, with the language it came from",
+    [await translationUnder(k, ".bubble[data-mid='4410']"), await translationUnder(k, ".bubble[data-mid='4411']"), await translationUnder(k, ".bubble[data-mid='4413']")],
+    [["has anyone read the new book?", BELOW_FROM], ["I started it last night", BELOW_FROM], ["I like the beginning", BELOW_FROM]]);
+check("Web K: your own message gets none", await translationUnder(k, ".bubble[data-mid='4412']"), undefined);
+check("Web K: inside the bubble, after the text and its time",
+    await k.evaluate(() => document.querySelector(".bubble[data-mid='4410'] .message .time + ai-translate-note") !== null), true);
+await k.evaluate(() => __k.redraw(4413));
+check("Web K: a bubble drawn again from nothing gets its translation back", await waitTranslation(k, ".bubble[data-mid='4413']"), true);
+check("Web K: with every message below shown translated, the menu no longer offers it",
+    await menuOn(k, ".bubble[data-mid='4410']"), ["AI Translate", "AI Explain"]);
+
+await k.evaluate(() => __shadow(document.querySelector(".bubble[data-mid='4411'] ai-translate-note")).querySelector(".hide").click());
+check("Web K: Hide takes the translation away", await translationUnder(k, ".bubble[data-mid='4411']"), undefined);
+await k.waitForTimeout(600);
+check("Web K: and it stays away", await translationUnder(k, ".bubble[data-mid='4411']"), undefined);
+check("Web K: one hidden is not enough to offer the rest again: it takes two below",
+    await menuOn(k, ".bubble[data-mid='4410']"), ["AI Translate", "AI Explain"]);
+await pick(k, "AI Translate");
+await waitOurs(k, ".card .text", "has anyone read the new book?");
+check("Web K: AI Translate on one of them afterwards is the same translation, and costs nothing",
+    await k.evaluate(before => __gm.asked.length - before, askedBefore), 1);
+await k.keyboard.press("Escape");
+
+await k.evaluate(() => {
+    for (const mid of [4410, 4413]) __shadow(document.querySelector(`.bubble[data-mid='${mid}'] ai-translate-note`)).querySelector(".hide").click();
+});
+await menuOn(k, ".bubble[data-mid='4410']");
+await pick(k, "Translate all below");
+await waitTranslation(k, ".bubble[data-mid='4413']");
+check("Web K: hidden and asked for again, they are all back without another request",
+    [await k.evaluate(before => __gm.asked.length - before, askedBefore), (await translationUnder(k, ".bubble[data-mid='4411']"))?.[0]], [1, "I started it last night"]);
+
+// A provider that fails says so once, as one translation's failure does.
+await k.evaluate(() => {
+    for (const mid of [4410, 4411, 4413]) __shadow(document.querySelector(`.bubble[data-mid='${mid}'] ai-translate-note`)).querySelector(".hide").click();
+    __gm.toasts.length = 0;
+    __gm.reply = () => 401;
+});
+await k.evaluate(() => __gm.change("receivedLanguage", "German"));
+await menuOn(k, ".bubble[data-mid='4410']");
+await pick(k, "Translate all below");
+check("Web K: a failure is said once, and nothing is put under the messages",
+    await k.waitForFunction(() => __gm.toasts.length, null, { timeout: 5000 }).then(() => k.evaluate(() => [
+        __gm.toasts.length, document.querySelectorAll(".bubble ai-translate-note").length
+            - document.querySelectorAll(".bubble.is-out ai-translate-note").length
+    ])), [1, 0]);
+await k.evaluate(() => __gm.change("receivedLanguage", "English"));
 
 // --- Web A
 
@@ -935,6 +1071,57 @@ await a.evaluate(() => {
     location.hash = "#-1001234567890";
 });
 
+// Translate all below, in Web A: what the worker said, and the messages drawn.
+await answerIn(a, { "кто идёт в субботу?": "who is coming on saturday?", "я возьму торт": "I'll bring a cake", "а я чай": "and I'll bring tea" });
+await a.evaluate(() => {
+    __a.worker.postMessage({
+        feed: {
+            payloads: [{
+                type: "methodResponse", messageId: "h2",
+                response: {
+                    messages: [
+                        { id: 4405, chatId: "-1001234567890", senderId: "5002", isOutgoing: false, date: 1765004405, content: { text: { text: "я возьму торт" } } },
+                        { id: 4406, chatId: "-1001234567890", senderId: "5001", isOutgoing: false, date: 1765004406, content: { text: { text: "а я чай" } } }
+                    ],
+                    users: [{ id: "5002", firstName: "Kaii", type: "userTypeRegular" }]
+                }
+            }]
+        }
+    });
+    for (const [id, text] of [[4405, "я возьму торт"], [4406, "а я чай"]]) {
+        const message = document.createElement("div");
+        message.className = "Message message-list-item";
+        message.dataset.messageId = id;
+        message.innerHTML = '<div class="message-content"><div class="content-inner"><div class="text-content clearfix with-meta"></div></div></div>';
+        message.querySelector(".text-content").append(text, Object.assign(document.createElement("span"), { className: "MessageMeta", textContent: "12:07" }));
+        document.querySelector(".MessageList").append(message);
+    }
+});
+await a.waitForFunction(() => __a.answers.some(answer => answer.payloads?.[0]?.messageId === "h2"));
+check("Web A: Translate all below comes right after AI Translate",
+    await menuOn(a, ".Message[data-message-id='4401']"), ["AI Translate", "Translate all below"]);
+const askedBeforeA = await a.evaluate(() => __gm.asked.length);
+await pick(a, "Translate all below");
+check("Web A: choosing it shuts the menu", await a.evaluate(() => !document.querySelector("#portals .MessageContextMenu")), true);
+await waitTranslation(a, ".Message[data-message-id='4406']");
+check("Web A: the one read before is not asked again: the other two go in one request",
+    await a.evaluate(before => __gm.asked.slice(before), askedBeforeA), ["=== 1, by Kaii ===\nя возьму торт\n=== 2, by Hoshi ===\nа я чай"]);
+check("Web A: and each translation is under its own message, the one read before too",
+    [await translationUnder(a, ".Message[data-message-id='4401']"), await translationUnder(a, ".Message[data-message-id='4405']"), await translationUnder(a, ".Message[data-message-id='4406']")],
+    [["who is coming on saturday?", BELOW_FROM], ["I'll bring a cake", BELOW_FROM], ["and I'll bring tea", BELOW_FROM]]);
+check("Web A: right after the text and its time",
+    await a.evaluate(() => document.querySelector(".Message[data-message-id='4405'] .text-content + ai-translate-note") !== null), true);
+await a.evaluate(() => {
+    location.hash = "#777000";
+});
+check("Web A: in another chat, the same message ids get nothing of that one's",
+    await a.waitForFunction(() => !document.querySelector(".Message[data-message-id='4405'] ai-translate-note"), null, { timeout: 3000 }).then(() => true, () => false), true);
+await a.evaluate(() => {
+    location.hash = "#-1001234567890";
+});
+check("Web A: and back in it, they are there again", await waitTranslation(a, ".Message[data-message-id='4405']"), true);
+await a.keyboard.press("Escape");
+
 // AI Learn, in Web A: the message goes as typed, and the line is under it once the client draws it.
 await a.evaluate(() => {
     __gm.change("aiLearn", true);
@@ -960,8 +1147,8 @@ await a.evaluate(() => {
     __a.drawOwn(4420, "see you at saturday then");
 });
 await waitNote(a, ".Message[data-message-id='4420']");
-check("Web A: AI Learn: under it, what a native speaker would have written",
-    await noteUnder(a, ".Message[data-message-id='4420']"), ["a native speaker would write: See you on Saturday then", ["on"], ""]);
+check("Web A: AI Learn: under it, what a native speaker would have written, in the writer's own lower case",
+    await noteUnder(a, ".Message[data-message-id='4420']"), ["a native speaker would write: see you on saturday then", ["on"], ""]);
 check("Web A: right after the text and its time",
     await a.evaluate(() => document.querySelector(".Message[data-message-id='4420'] .text-content").nextElementSibling?.tagName), "AI-TRANSLATE-NOTE");
 await a.evaluate(() => __gm.change("aiLearn", false));

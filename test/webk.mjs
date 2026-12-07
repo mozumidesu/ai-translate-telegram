@@ -211,8 +211,8 @@ check("AI Learn: without the script's own mark", Object.getOwnPropertySymbols(se
 await settle();
 check("AI Learn: and a native speaker's version is asked for on the side", provider.lastMessage, "shall we meet tomorrow in noon?");
 check("AI Learn: with the prompt that asks for one", provider.asked.at(-1)?.messages[0].content.includes("Give the version a native speaker of English would have written"), true);
-check("AI Learn: the correction is kept, for Corrections", JSON.parse(store["ai-translate-settings"].learnHistory)
-    .map(c => [c.typed, c.native, c.why]), [["shall we meet tomorrow in noon?", "Shall we meet tomorrow at noon?", "\"at noon\", not \"in noon\""]]);
+check("AI Learn: the correction is kept, for Corrections, with the writer's own lower case", JSON.parse(store["ai-translate-settings"].learnHistory)
+    .map(c => [c.typed, c.native, c.why]), [["shall we meet tomorrow in noon?", "shall we meet tomorrow at noon?", "\"at noon\", not \"in noon\""]]);
 
 reset();
 await K.type("please keep \\Book club\\ the way it is");
@@ -249,6 +249,15 @@ check("the conversation comes from the mirrors, oldest first, without service me
     webK.recent("-1001234567890").map(m => [m.authorName, m.content]),
     [["Hoshi", "кто идёт в субботу?"], ["Mozumi", "я"], ["Hoshi", "смотри это"]]);
 check("the person's own message is theirs", webK.recent("-1001234567890")[1].authorId, "4242");
+K.history[4401].date = 1;
+check("each says when it was written, in milliseconds, and one that does not say is kept",
+    webK.recent("-1001234567890").map(m => m.at), [1000, undefined, undefined]);
+delete K.history[4401].date;
+check("and keeps the formatting it was written with, for Translate all below",
+    webK.recent("-1001234567890")[2].entities.map(e => [e.kind, e.offset, e.length]), [["bold", 7, 3]]);
+const host = telegramHost(webK);
+check("a user's chat is one-to-one, and a channel and your own Saved Messages are not",
+    ["5001", "-1001234567890", "-55", "4242"].map(id => host.isDirect(id)), [true, false, false, false]);
 check("the chat's name, for the panel", webK.chatTitle("-1001234567890"), "Book club");
 
 done();

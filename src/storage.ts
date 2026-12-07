@@ -1,9 +1,11 @@
 /*
  * AI Translate for Telegram — settings, kept by the userscript manager.
  *
- * Keys, models and every other setting stay on this device, in the manager's
- * own storage, which survives a reload and an update of the script, and is
- * not the page's: Telegram's code cannot read it. Both clients share it.
+ * Models and every other setting stay on this device, in the manager's own
+ * storage, which survives a reload and an update of the script, and is not
+ * the page's: Telegram's code cannot read it. Both clients share it. The API
+ * keys are kept there too, under a name of their own (keys.ts): the keys the
+ * settings below still name are only read to move them there.
  *
  * The defaults are the Vencord settings page's (ai-translate/settings.ts),
  * written out, with one difference: conversation context is off until it is
@@ -15,6 +17,7 @@
 
 import type { Config } from "../ai-translate/core/host";
 import { cleanAddress, cleanKey } from "../ai-translate/core/providers";
+import { freshKeys } from "./keys";
 
 declare const GM_getValue: (<T>(name: string, fallback: T) => T) | undefined;
 declare const GM_setValue: ((name: string, value: unknown) => void) | undefined;
@@ -116,6 +119,8 @@ export const settings = () => (held ??= read());
  */
 export function fresh() {
     held = read();
+    // A key saved in another tab is one of these too.
+    void freshKeys();
     return held;
 }
 

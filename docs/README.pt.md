@@ -56,11 +56,14 @@ para a caixa de digitação; nas configurações você pode escolher enviá-la s
 tradução.
 
 Qualquer coisa que você receber pode ser traduzida pelo menu do clique direito
-na mensagem, e a resposta aparece num cartão ao lado dela. Quando nem a tradução
-esclarece, por causa de abreviações, de uma palavra que só se usa em um país ou
-de uma piada entre duas pessoas, o **Explicar** nesse mesmo menu diz qual é o
-idioma, abre as abreviações e conta o que se quis dizer. Esse fica desligado até
-você ligar nas configurações.
+na mensagem, e a resposta aparece num cartão ao lado dela. O **Traduzir tudo
+abaixo**, nesse mesmo menu, traduz essa mensagem e todas as que outras pessoas
+escreveram abaixo dela, uma tela inteira num só pedido, e põe cada tradução
+embaixo da própria mensagem. Quando nem a tradução esclarece, por causa de
+abreviações, de uma palavra que só se usa em um país ou de uma piada entre duas
+pessoas, o **Explicar** nesse mesmo menu diz qual é o idioma, abre as
+abreviações e conta o que se quis dizer. Esse fica desligado até você ligar nas
+configurações.
 
 Ligue **Usar as mensagens recentes como contexto** e as últimas mensagens da
 conversa vão junto com cada pedido, então um simples "sim" ou "não cola" chega
@@ -107,10 +110,12 @@ primeiro está sobrecarregado, sem cota ou recusa o pedido, a tradução passa p
 seguinte por conta própria. Se o primeiro recusou, uma notificação curta diz por
 quê, uma vez e não a cada mensagem.
 
-Sua chave fica no armazenamento do seu gerenciador de userscripts, e os pedidos
-saem pelo gerenciador, não pela página. As mensagens de outras pessoas só chegam
-ao seu provedor quando você pede para traduzir ou explicar uma delas, ou
-enquanto **Usar as mensagens recentes como contexto** estiver ligado.
+Sua chave fica no armazenamento do seu gerenciador de userscripts, separada das
+configurações, que mostram só os quatro últimos caracteres dela, e só vai para o
+próprio provedor. Os pedidos saem pelo gerenciador, não pela página. As
+mensagens de outras pessoas só chegam ao seu provedor quando você pede para
+traduzi-las ou explicá-las, ou enquanto **Usar as mensagens recentes como
+contexto** estiver ligado.
 
 ## Instalação
 

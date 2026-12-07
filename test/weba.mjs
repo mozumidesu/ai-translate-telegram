@@ -299,5 +299,15 @@ check("the conversation is read from the worker's answers, oldest first", webA.r
 check("a message without text is not part of it", webA.recent(A.chat.id).some(m => m.id === "4403"), false);
 check("the signed-in user comes from the update that names them", webA.meId(), "4242");
 check("and their own message is theirs", webA.recent(A.chat.id).at(-1).authorId, "4242");
+check("each says when it was written, in milliseconds, so the core leaves out context from long before, and one that does not say is kept",
+    webA.recent(A.chat.id).map(m => m.at), [1000, 2000, undefined]);
+check("and keeps the formatting it was written with, for Translate all below",
+    webA.recent(A.chat.id)[1].entities.map(e => [e.kind, e.offset, e.length]), [["italic", 3, 10]]);
+
+// Whether "you" in a message is the reader: in a user's chat, and nowhere else.
+const host = telegramHost(webA);
+check("a user's chat is one-to-one, a bot's too", [host.isDirect("5001"), host.isDirect("93372553")], [true, true]);
+check("a group, a channel and your own Saved Messages are not",
+    [host.isDirect("-55"), host.isDirect(A.chat.id), host.isDirect("4242")], [false, false, false]);
 
 done();

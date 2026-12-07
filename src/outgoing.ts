@@ -135,7 +135,7 @@ export async function translateOutgoing(chatId: string, text: string, entities: 
             const marked = toMarked(text, entities);
             busy(1);
             try {
-                const result = await translateInTime(marked.marked, collectContext(chatId));
+                const result = await translateInTime(marked.marked, collectContext(chatId, undefined, undefined, { kind: "sent", text: marked.marked }));
                 const back = marked.back(result.text);
                 remember(key, back);
                 // What was typed, for the line under the sent message while Show the original is on.

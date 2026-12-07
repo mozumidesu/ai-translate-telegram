@@ -15,6 +15,7 @@ import { type TelegramClient, useClient } from "./client";
 import { installComposerButton } from "./composer";
 import { offered, taken } from "./held";
 import { telegramHost } from "./host";
+import { setUpKeys } from "./keys";
 import { installMenu } from "./menu";
 import { installNotes } from "./notes";
 import { whichClient } from "./page";
@@ -33,6 +34,8 @@ if (client) {
     // First, before anything asks for a setting.
     useClient(client);
     useHost(telegramHost(client));
+    // The keys move out of the settings before anything asks for one; a translation waits for it.
+    void setUpKeys();
 
     // At once: the client's own code is about to run.
     try {

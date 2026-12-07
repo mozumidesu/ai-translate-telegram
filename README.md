@@ -56,12 +56,14 @@ translation fails, the message is held back, the reason is shown, and your text
 goes back into the chat box; in the settings you can choose to send it
 untranslated instead.
 
-Anything you receive can be translated from the right-click menu on the
-message, and the answer appears in a card beside it. When even a translation
-leaves you none the wiser, because of chat shorthand, a word only used in one
-country or a joke between two people, **AI Explain** in the same menu names the
-language, spells the abbreviations out and says what was meant. That one is off
-until you switch it on in the settings.
+Anything you receive can be translated from the right-click menu on the message,
+and the answer appears in a card beside it. **Translate all below**, in the same
+menu, translates that message and every one under it that someone else wrote, a
+screenful in one request, and puts each translation under its own message. When
+even a translation leaves you none the wiser, because of chat shorthand, a word
+only used in one country or a joke between two people, **AI Explain** in the
+same menu names the language, spells the abbreviations out and says what was
+meant. That one is off until you switch it on in the settings.
 
 Switch on **Use recent messages as context** and the last few messages of the
 conversation travel with each request, so a bare "yes", or "it won't paste",
@@ -108,10 +110,11 @@ is overloaded, out of quota or refuses the request, the translation goes
 through the next one by itself. If the first one refused, a short notice says
 why, once and not with every message.
 
-Your key stays in your userscript manager's storage, and requests go out
-through the manager, not from the page. Other people's messages reach your
-provider only when you ask for one to be translated or explained, or while
-**Use recent messages as context** is on.
+Your key stays in your userscript manager's storage, apart from the settings,
+which show only its last four characters, and it goes only to its own provider.
+Requests go out through the manager, not from the page. Other people's messages
+reach your provider only when you ask for them to be translated or explained, or
+while **Use recent messages as context** is on.
 
 ## Install
 

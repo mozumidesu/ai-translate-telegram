@@ -59,10 +59,13 @@ Dacă o traducere eșuează, mesajul e reținut, motivul e afișat, iar textul t
 schimb.
 
 Orice primești poate fi tradus din meniul de clic dreapta pe mesaj, iar
-răspunsul apare într-un card lângă el. Când nici traducerea nu te lămurește, din
-cauza prescurtărilor, a unui cuvânt folosit doar într-o țară sau a unei glume
-între doi oameni, **Explică** din același meniu spune ce limbă e, desface
-prescurtările și zice ce s-a vrut. Acela e oprit până îl pornești din setări.
+răspunsul apare într-un card lângă el. **Tradu tot ce e mai jos**, din același
+meniu, traduce mesajul acela și pe fiecare de sub el scris de altcineva, un
+ecran întreg într-o singură cerere, și pune fiecare traducere sub mesajul ei.
+Când nici traducerea nu te lămurește, din cauza prescurtărilor, a unui cuvânt
+folosit doar într-o țară sau a unei glume între doi oameni, **Explică** din
+același meniu spune ce limbă e, desface prescurtările și zice ce s-a vrut. Acela
+e oprit până îl pornești din setări.
 
 Pornește **Folosește mesajele recente drept context** și ultimele mesaje ale
 conversației pleacă odată cu fiecare cerere, așa că un simplu „da” sau „nu se
@@ -109,10 +112,11 @@ aglomerat, a rămas fără cotă sau refuză cererea, traducerea trece de la sin
 prin următorul. Dacă primul a refuzat, o notificare scurtă spune de ce, o
 singură dată și nu la fiecare mesaj.
 
-Cheia ta rămâne în spațiul de stocare al managerului de userscripturi, iar
-cererile pleacă prin manager, nu din pagină. Mesajele altor oameni ajung la
-furnizorul tău doar când ceri să fie tradus sau explicat unul dintre ele, sau
-cât timp **Folosește mesajele recente drept context** e pornit.
+Cheia ta rămâne în spațiul de stocare al managerului de userscripturi, separat
+de setări, care arată doar ultimele ei patru caractere, și pleacă doar la
+propriul ei furnizor. Cererile pleacă prin manager, nu din pagină. Mesajele
+altor oameni ajung la furnizorul tău doar când ceri să fie traduse sau
+explicate, sau cât timp **Folosește mesajele recente drept context** e pornit.
 
 ## Instalare
 

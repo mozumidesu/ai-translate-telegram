@@ -61,11 +61,14 @@ la zone de saisie ; dans les réglages, vous pouvez choisir de l'envoyer non
 traduit à la place.
 
 Tout ce que vous recevez peut être traduit depuis le menu du clic droit sur le
-message, et la réponse apparaît dans une carte à côté. Quand même la traduction
-ne vous avance à rien, à cause d'abréviations, d'un mot qu'on n'emploie que dans
-un pays ou d'une blague entre deux personnes, **Expliquer** dans ce même menu
-nomme la langue, développe les abréviations et dit ce qui était voulu. Celui-là
-est désactivé tant que vous ne l'activez pas dans les réglages.
+message, et la réponse apparaît dans une carte à côté. **Traduire tout ce qui
+suit**, dans ce même menu, traduit ce message et tous ceux que d'autres ont
+écrits en dessous, un écran entier en une seule requête, et place chaque
+traduction sous son propre message. Quand même la traduction ne vous avance à
+rien, à cause d'abréviations, d'un mot qu'on n'emploie que dans un pays ou d'une
+blague entre deux personnes, **Expliquer** dans ce même menu nomme la langue,
+développe les abréviations et dit ce qui était voulu. Celui-là est désactivé
+tant que vous ne l'activez pas dans les réglages.
 
 Activez **Utiliser les messages récents comme contexte** et les derniers
 messages de la conversation partent avec chaque requête, si bien qu'un simple «
@@ -115,11 +118,12 @@ Quand le premier est saturé, à court de quota ou refuse la requête, la
 traduction passe d'elle-même par le suivant. Si le premier a refusé, une courte
 notification dit pourquoi, une fois et non à chaque message.
 
-Votre clé reste dans le stockage de votre gestionnaire de userscripts, et les
-requêtes passent par le gestionnaire, pas par la page. Les messages des autres
-n'atteignent votre fournisseur que lorsque vous demandez à en traduire ou à en
-expliquer un, ou tant que **Utiliser les messages récents comme contexte** est
-activé.
+Votre clé reste dans le stockage de votre gestionnaire de userscripts, à part
+des réglages, qui n'en montrent que les quatre derniers caractères, et elle ne
+part que vers son propre fournisseur. Les requêtes passent par le gestionnaire,
+pas par la page. Les messages des autres n'atteignent votre fournisseur que
+lorsque vous demandez à les traduire ou à les expliquer, ou tant que **Utiliser
+les messages récents comme contexte** est activé.
 
 ## Installation
 

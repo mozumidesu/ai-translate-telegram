@@ -57,11 +57,14 @@ retiene, se muestra el motivo y tu texto vuelve al cuadro de escritura; en los
 ajustes puedes elegir que se envíe sin traducir.
 
 Cualquier cosa que recibas se puede traducir desde el menú del clic derecho
-sobre el mensaje, y la respuesta aparece en una tarjeta a su lado. Cuando ni la
-traducción aclara nada, por abreviaturas, por una palabra que solo se usa en un
-país o por una broma entre dos, **Explicar** en ese mismo menú nombra el idioma,
-desarrolla las abreviaturas y dice qué se quiso decir. Eso está apagado hasta
-que lo enciendas en los ajustes.
+sobre el mensaje, y la respuesta aparece en una tarjeta a su lado. **Traducir
+todo lo de abajo**, en el mismo menú, traduce ese mensaje y todos los que otras
+personas escribieron debajo, una pantalla entera en una sola petición, y pone
+cada traducción bajo su propio mensaje. Cuando ni la traducción aclara nada, por
+abreviaturas, por una palabra que solo se usa en un país o por una broma entre
+dos, **Explicar** en ese mismo menú nombra el idioma, desarrolla las
+abreviaturas y dice qué se quiso decir. Eso está apagado hasta que lo enciendas
+en los ajustes.
 
 Activa **Usar los mensajes recientes como contexto** y los últimos mensajes de
 la conversación viajan con cada petición, así un simple «sí» o «no se pega»
@@ -108,11 +111,12 @@ primero está saturado, sin cuota o rechaza la petición, la traducción pasa po
 el siguiente por sí sola. Si el primero la rechazó, un aviso breve dice por qué,
 una vez y no con cada mensaje.
 
-Tu clave se queda en el almacenamiento de tu gestor de userscripts, y las
-peticiones salen a través del gestor, no desde la página. Los mensajes de otras
-personas llegan a tu proveedor solo cuando pides que uno se traduzca o se
-explique, o mientras **Usar los mensajes recientes como contexto** está
-activado.
+Tu clave se queda en el almacenamiento de tu gestor de userscripts, aparte de
+los ajustes, que solo muestran sus cuatro últimos caracteres, y solo va a su
+propio proveedor. Las peticiones salen a través del gestor, no desde la página.
+Los mensajes de otras personas llegan a tu proveedor solo cuando pides que se
+traduzcan o se expliquen, o mientras **Usar los mensajes recientes como
+contexto** está activado.
 
 ## Instalación
 

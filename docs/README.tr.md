@@ -54,10 +54,13 @@ bekletilir, nedeni gösterilir ve metniniz yazı kutusuna geri döner; ayarlarda
 bunun yerine çevrilmeden gönderilmesini seçebilirsiniz.
 
 Aldığınız her şey mesajın sağ tık menüsünden çevrilebilir ve cevap yanında bir
-kartta görünür. Çeviri bile bir şey anlatmadığı zaman, kısaltmalar, yalnızca bir
-ülkede kullanılan bir kelime ya da iki kişi arasındaki bir şaka yüzünden, aynı
-menüdeki **Açıkla** dilin hangisi olduğunu söyler, kısaltmaları açar ve neyin
-kastedildiğini anlatır. Bu, siz ayarlardan açana kadar kapalıdır.
+kartta görünür. Aynı menüdeki **Aşağıdakilerin hepsini çevir**, o mesajı ve
+altında başkalarının yazdığı her mesajı, bir ekranlık kısmı tek istekte olacak
+şekilde çevirir ve her çeviriyi kendi mesajının altına koyar. Çeviri bile bir
+şey anlatmadığı zaman, kısaltmalar, yalnızca bir ülkede kullanılan bir kelime ya
+da iki kişi arasındaki bir şaka yüzünden, aynı menüdeki **Açıkla** dilin hangisi
+olduğunu söyler, kısaltmaları açar ve neyin kastedildiğini anlatır. Bu, siz
+ayarlardan açana kadar kapalıdır.
 
 **Son mesajları bağlam olarak kullan** seçeneğini açın, konuşmanın son birkaç
 mesajı her istekle birlikte gider, böylece kuru bir "evet" ya da "yapıştırmıyor"
@@ -103,10 +106,12 @@ kotası bittiğinde ya da isteği geri çevirdiğinde çeviri kendiliğinden sı
 geçer. İlki reddettiyse kısa bir bildirim nedenini söyler, her mesajda değil,
 bir kez.
 
-Anahtarınız userscript yöneticinizin depolama alanında kalır ve istekler
-sayfadan değil, yönetici üzerinden gider. Başkalarının mesajları sağlayıcınıza
-yalnızca birini çevirmesini ya da açıklamasını istediğinizde veya **Son
-mesajları bağlam olarak kullan** açıkken ulaşır.
+Anahtarınız userscript yöneticinizin depolama alanında, ayarlardan ayrı kalır;
+ayarlar yalnızca son dört karakterini gösterir ve anahtar yalnızca kendi
+sağlayıcısına gider. İstekler sayfadan değil, yönetici üzerinden gider.
+Başkalarının mesajları sağlayıcınıza yalnızca onları çevirmesini ya da
+açıklamasını istediğinizde veya **Son mesajları bağlam olarak kullan** açıkken
+ulaşır.
 
 ## Kurulum
 

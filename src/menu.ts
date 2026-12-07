@@ -1,24 +1,26 @@
 /*
  * AI Translate for Telegram — a message read on request.
  *
- * The client's own menu, opened on a message, gets AI Translate, AI Explain
- * when it is switched on in the settings, and on your own messages AI Learn
- * while that is on, whose answer goes under the message (notes.ts). The answer is shown beside
- * the message in a card of ours, rather than inside the message: the client
- * redraws its messages as it pleases, and anything put in one would vanish
- * or be drawn over.
+ * The client's own menu, opened on a message, gets AI Translate, Translate
+ * all below where two messages or more below it would go (below.ts), AI
+ * Explain when it is switched on in the settings, and on your own messages AI
+ * Learn while that is on, whose answer goes under the message (notes.ts). The
+ * answer to one message is shown beside it in a card of ours, rather than
+ * inside the message: the client redraws its messages as it pleases, and
+ * anything put in one would vanish or be drawn over.
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { config } from "../ai-translate/core/host";
-import { LANGUAGES } from "../ai-translate/core/languages";
-import { currentLocale, shapeLanguageName, t } from "../ai-translate/core/locales";
+import { t } from "../ai-translate/core/locales";
 import { collectContext, isJustAName, notify, translate } from "../ai-translate/core/translate";
+import { offersBelow, translateBelow } from "./below";
 import { type Shown, type TelegramClient, theClient } from "./client";
 import { toMarked } from "./formatted";
 import { explainIcon, translateIcon } from "./icons";
 import { askForCorrection } from "./learn";
+import { languageName } from "./notes";
 import { addStyle, onEscape, ui, UI_ID } from "./ui";
 
 const CSS = `
@@ -49,22 +51,6 @@ const CSS = `
 @keyframes blink { 50% { opacity: .25; } }
 @media (prefers-reduced-motion: reduce) { .card .wait i { animation: none; } }
 `;
-
-/** A language as the person reading it calls it, "арабский" in a Russian interface. */
-function languageName(reported: string) {
-    const said = reported.trim();
-    const known = LANGUAGES.find(l => l.code.toLowerCase() === said.toLowerCase() || l.value.toLowerCase() === said.toLowerCase());
-    const code = known?.code ?? said;
-
-    try {
-        const display = new Intl.DisplayNames([currentLocale()], { type: "language" }).of(code);
-        if (display && display.toLowerCase() !== code.toLowerCase()) return shapeLanguageName(display);
-    } catch {
-        // An unknown code, or a browser without the name tables.
-    }
-
-    return shapeLanguageName(known?.value ?? said);
-}
 
 let open: { card: HTMLElement; shut(): void; } | undefined;
 
@@ -171,10 +157,12 @@ export async function readMessage(shown: Shown, explaining: boolean) {
             return;
         }
 
-        const context = collectContext(shown.chatId, shown.id, shown.author);
-        const result = explaining
-            ? await translate("explain", shown.text, context)
-            : await translate("received", marked.marked, context, shown.mine);
+        // What the context is for decides how much of it goes: an explanation always gets all of it.
+        const about = explaining
+            ? { kind: "explain" as const, text: shown.text, mine: shown.mine }
+            : { kind: "received" as const, text: marked.marked, mine: shown.mine };
+        const context = collectContext(shown.chatId, shown.id, shown.author, about);
+        const result = await translate(about.kind, about.text, context, !explaining && shown.mine);
 
         const text = explaining ? result.text : marked.back(result.text).text;
         card.show(text, !explaining && result.sourceLanguage
@@ -215,6 +203,20 @@ export function installMenu(client: TelegramClient) {
         };
 
         add(t("message.translate"), false);
+
+        // Right after AI Translate, and only where it saves something: two messages or more below this one that would go.
+        if (offersBelow(shown)) {
+            const item = client.menu.item(t("message.translateBelow"));
+            item.addEventListener("click", e => {
+                e.preventDefault();
+                e.stopPropagation();
+                client.menu.close();
+                const now = (target && client.shownAt(target)) || shown;
+                void translateBelow(now);
+            });
+            items.append(item);
+        }
+
         if (config().explain) add(t("message.explain"), true);
 
         // Your own message only: a correction of somebody else's writing is not

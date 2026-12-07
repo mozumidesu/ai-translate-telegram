@@ -37,7 +37,7 @@ export async function askForCorrection(chatId: string, sent: string, byHand = fa
     }
 
     try {
-        const { text } = await translate("correct", sent, collectContext(chatId));
+        const { text } = await translate("correct", sent, collectContext(chatId, undefined, undefined, { kind: "correct", text: sent }));
         if (!text) return;
 
         const { native, why } = splitCorrection(text);
