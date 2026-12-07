@@ -115,8 +115,8 @@ a dash, the counter.
 | `build.mjs`, `build-counter.json` | The build: header, bundle and counter; the counter and the VERSION it was raised for |
 | `dist/` | The built script and its header on their own, which is what a manager reads to decide whether there is an update |
 | `test/` | The checks; `fixtures/` are pages shaped like both clients |
+| `test/plan.md` | What a person with a real account tries, since a cloud session cannot sign in |
 | `docs/README.<code>.md` | The README in the other 15 languages |
-| `docs/test-plan.md` | What a person with a real account tries, since a cloud session cannot sign in |
 
 ## Where the hooks are
 
@@ -187,7 +187,7 @@ its types from, about Node's and Electron's.
 
 `test/page.mjs` needs Playwright's Chromium; without it, it skips unless
 `REQUIRE_BROWSER` is set, as CI sets it. A cloud session cannot sign in to
-Telegram, so a change is tried for real by the owner, with `docs/test-plan.md`.
+Telegram, so a change is tried for real by the owner, with `test/plan.md`.
 
 ## Style
 
