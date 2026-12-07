@@ -1,14 +1,22 @@
 # Test plan
 
 What a cloud session cannot do: sign in. Everything below needs a real
-account, in Chrome with Tampermonkey; repeat the starred steps once in
-Violentmonkey and once in Firefox with Tampermonkey. Do it in Web K
+account. Go through all of it once in Chrome with Tampermonkey, in Web K
 (`/k/`) and in Web A (`/a/`).
+
+A section that begins "Again in Violentmonkey and in Firefox" is gone
+through twice more: once in Violentmonkey, once in Firefox with
+Tampermonkey. There the userscript manager or the browser does part of the
+work, and they differ; the line says which part. The other sections are the
+script's own doing and come out the same everywhere.
 
 You need a Groq key, a second Telegram account (a phone is fine), and a bot
 with a reply keyboard, any will do.
 
-## 1. Install ★
+## 1. Install
+
+Again in Violentmonkey and in Firefox: the manager installs the script and
+offers its updates.
 
 1. Install Tampermonkey, then open
    `https://github.com/mozumidesu/ai-translate-telegram/raw/main/dist/ai-translate.user.js`.
@@ -37,7 +45,10 @@ with a reply keyboard, any will do.
    while signing in and not after: wait a minute on the chat list, then
    reload the page and wait again. Nothing is said until you do something.
 
-## 2. Set up ★
+## 2. Set up
+
+Again in Violentmonkey and in Firefox: the manager keeps the settings and
+the keys, and asks to allow each address.
 
 1. Open any chat. A translate button is in the chat bar, beside the emoji
    button (Web K) or the attachment button (Web A).
@@ -85,7 +96,10 @@ with a reply keyboard, any will do.
 6. The manager asks to allow `api.groq.com` on the first request (step 3.2).
    Choose *Always allow domain*.
 
-## 3. Switch a chat on and send ★
+## 3. Switch a chat on and send
+
+Again in Violentmonkey and in Firefox: the manager puts the script in
+before Telegram starts, and sends the request.
 
 1. Right-click the button in a chat with your second account: it turns blue.
    The panel shows "Auto-translate my messages in <name>" ticked.
@@ -109,7 +123,10 @@ with a reply keyboard, any will do.
    rewrite it there and send from the editor's window: it goes as the editor
    wrote it, not translated again.
 
-## 5. Read a message ★
+## 5. Read a message
+
+Again in Violentmonkey and in Firefox: the browser draws the card and the
+lines under messages.
 
 1. Right-click a message from the second account: the menu has
    **AI Translate**. Choose it: the menu shuts, a card beside the message
@@ -147,7 +164,7 @@ with a reply keyboard, any will do.
    права", not "был". In a group, the same message is left to the model as
    before.
 
-## 6. AI Learn ★
+## 6. AI Learn
 
 Both clients. A chat with your second account, switched on, "Translate my
 messages into" English.
@@ -182,7 +199,7 @@ messages into" English.
 10. Put a wrong key in and write in English: the message goes, and nothing
     is said. Put the right key back.
 
-## 7. Show the original ★
+## 7. Show the original
 
 Both clients, in a switched-on chat that translates into English.
 
@@ -198,6 +215,9 @@ Both clients, in a switched-on chat that translates into English.
    AI Learn under another message stays.
 
 ## 8. When it fails
+
+Again in Violentmonkey and in Firefox, step 6 only: the manager is what
+gives up on a request that never answers.
 
 1. Put a wrong key on the settings page and send in a switched-on chat.
    Nothing is sent, a red notice says why, and the text is back in the chat
@@ -256,7 +276,9 @@ Both clients, in a switched-on chat that translates into English.
    the notice, then delete it: `второе` is in Web K's box, and Web A's stays
    empty. Put Groq and its key back.
 
-## 9. Check for updates ★
+## 9. Check for updates
+
+Again in Violentmonkey and in Firefox: the manager takes the update.
 
 1. On the settings page, above Logs, press *Check for updates*. The first
    time, the manager asks to allow `raw.githubusercontent.com`: allow it.
@@ -273,7 +295,10 @@ Both clients, in a switched-on chat that translates into English.
 4. Offline (the browser's network off, or the address refused in the
    manager): "Could not reach GitHub…", in red.
 
-## 10. Feedback ★
+## 10. Feedback
+
+Again in Violentmonkey and in Firefox: the manager sends the screenshots,
+and the browser pastes them.
 
 1. On the settings page, beside the title: a GitHub button (*Source code*)
    and an envelope (*Support*). GitHub opens this repository in a new tab.
@@ -307,7 +332,10 @@ third-party app, no "via" line, nothing that was not there before. In
 Settings → Devices on the phone, the session reads as Telegram Web, as
 before.
 
-## 12. The windows ★
+## 12. The windows
+
+Again in Violentmonkey and in Firefox: the browser moves the windows and
+measures them.
 
 Both clients. One of the client's own windows to compare with: right-click
 a chat in the chat list, *Delete*, then *Cancel*.
