@@ -113,10 +113,11 @@ prin următorul. Dacă primul a refuzat, o notificare scurtă spune de ce, o
 singură dată și nu la fiecare mesaj.
 
 Cheia ta rămâne în spațiul de stocare al managerului de userscripturi, separat
-de setări, care arată doar ultimele ei patru caractere, și pleacă doar la
-propriul ei furnizor. Cererile pleacă prin manager, nu din pagină. Mesajele
-altor oameni ajung la furnizorul tău doar când ceri să fie traduse sau
-explicate, sau cât timp **Folosește mesajele recente drept context** e pornit.
+de setări, care arată doar ultimele ei patru caractere până apeși pe ochiul de
+alături, și pleacă doar la propriul ei furnizor. Cererile pleacă prin manager,
+nu din pagină. Mesajele altor oameni ajung la furnizorul tău doar când ceri să
+fie traduse sau explicate, sau cât timp **Folosește mesajele recente drept
+context** e pornit.
 
 ## Instalare
 

@@ -107,11 +107,11 @@ geçer. İlki reddettiyse kısa bir bildirim nedenini söyler, her mesajda deği
 bir kez.
 
 Anahtarınız userscript yöneticinizin depolama alanında, ayarlardan ayrı kalır;
-ayarlar yalnızca son dört karakterini gösterir ve anahtar yalnızca kendi
-sağlayıcısına gider. İstekler sayfadan değil, yönetici üzerinden gider.
-Başkalarının mesajları sağlayıcınıza yalnızca onları çevirmesini ya da
-açıklamasını istediğinizde veya **Son mesajları bağlam olarak kullan** açıkken
-ulaşır.
+ayarlar, yanındaki göze basana kadar yalnızca son dört karakterini gösterir ve
+anahtar yalnızca kendi sağlayıcısına gider. İstekler sayfadan değil, yönetici
+üzerinden gider. Başkalarının mesajları sağlayıcınıza yalnızca onları
+çevirmesini ya da açıklamasını istediğinizde veya **Son mesajları bağlam olarak
+kullan** açıkken ulaşır.
 
 ## Kurulum
 

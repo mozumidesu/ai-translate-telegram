@@ -27,8 +27,8 @@ the chats switched on, and incoming ones from a message's menu.
   `ai-translate-settings`, and **the API keys beside them, under
   `ai-translate-keys`**, never in the settings: that storage is the core's
   vault (`ai-translate/core/vault.ts`), installed by `src/keys.ts`, so the
-  settings page shows a key's last four characters and no more, and Other's
-  key goes only to the server it was saved with. Keys the settings still hold
+  settings page shows a key's last four characters until the eye beside it
+  is pressed, and Other's key goes only to the server it was saved with. Keys the settings still hold
   are moved there at start and wiped from them. Builds before the rename kept
   everything under `aiTranslateSettings`: the first read copies it over and
   leaves the old key as it was, keys included, so a build from before the

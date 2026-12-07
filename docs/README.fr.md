@@ -119,11 +119,12 @@ traduction passe d'elle-même par le suivant. Si le premier a refusé, une court
 notification dit pourquoi, une fois et non à chaque message.
 
 Votre clé reste dans le stockage de votre gestionnaire de userscripts, à part
-des réglages, qui n'en montrent que les quatre derniers caractères, et elle ne
-part que vers son propre fournisseur. Les requêtes passent par le gestionnaire,
-pas par la page. Les messages des autres n'atteignent votre fournisseur que
-lorsque vous demandez à les traduire ou à les expliquer, ou tant que **Utiliser
-les messages récents comme contexte** est activé.
+des réglages, qui n'en montrent que les quatre derniers caractères tant que vous
+ne cliquez pas sur l'œil à côté, et elle ne part que vers son propre
+fournisseur. Les requêtes passent par le gestionnaire, pas par la page. Les
+messages des autres n'atteignent votre fournisseur que lorsque vous demandez à
+les traduire ou à les expliquer, ou tant que **Utiliser les messages récents
+comme contexte** est activé.
 
 ## Installation
 

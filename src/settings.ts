@@ -15,8 +15,9 @@ import { LOCALES, t } from "../ai-translate/core/locales";
 import { record } from "../ai-translate/core/log";
 import { FREE_MODELS } from "../ai-translate/core/providers";
 import {
-    baseUrlOf, canRemove, checkKey, dropKey, emptySlot, hasKey, keyHeading, keyHint, keyNeedsAddress, keySavedElsewhere, modelOf,
-    MOST_SLOTS, NONE, OTHER, pruneKeys, PROVIDERS, providerLabel, readSlots, type Slot, slotName, storeKey, writeSlots
+    baseUrlOf, canRemove, checkKey, dropKey, emptySlot, hasKey, keyHeading, keyHint, keyNeedsAddress, keyRef, keySavedElsewhere,
+    keyToShow, modelOf, MOST_SLOTS, NONE, OTHER, pruneKeys, PROVIDERS, providerLabel, readSlots, type Slot, slotName, storeKey,
+    writeSlots
 } from "../ai-translate/core/slots";
 import { headerLinks } from "./feedback";
 import { correctionsRow } from "./learn";
@@ -229,10 +230,12 @@ function providers() {
 
     /**
      * A key being typed or pasted, by slot, until it is saved. A saved key is
-     * never put back into the field: the field shows its last four characters.
+     * not put back into the field: the field shows its last four characters.
      * Other's waits here for its address, which it is bound to.
      */
     const drafts: Record<string, string> = {};
+    /** Saved keys the eye was asked to show, by keyRef, until it hides them or the page closes. */
+    const revealed: Record<string, string> = {};
 
     const draw = () => {
         const slots = readSlots();
@@ -253,10 +256,16 @@ function providers() {
         const commit = async (slot: Slot) => {
             const typed = drafts[slot.id] ?? "";
             if (!typed.trim() || keyNeedsAddress(slot)) return;
+            // The shown key, left as it was: nothing new to save or ask about.
+            if (typed.trim() === revealed[keyRef(slot)]) {
+                delete drafts[slot.id];
+                return;
+            }
 
             try {
                 const made = await storeKey(slot, typed);
                 delete drafts[slot.id];
+                delete revealed[keyRef(slot)];
                 replace(slot.id, made);
             } catch (e) {
                 record("error", "keys", "the userscript manager did not save the key", String(e));
@@ -264,6 +273,7 @@ function providers() {
         };
 
         const remove = async (slot: Slot) => {
+            delete revealed[keyRef(slot)];
             try {
                 replace(slot.id, await dropKey(slot));
             } catch (e) {
@@ -307,9 +317,10 @@ function providers() {
                 const keyRow = document.createElement("div");
                 keyRow.className = "keyrow";
 
+                const shownKey = drafts[slot.id] === undefined ? revealed[keyRef(slot)] : undefined;
                 const key = document.createElement("input");
-                key.type = "password";
-                key.value = drafts[slot.id] ?? "";
+                key.type = shownKey ? "text" : "password";
+                key.value = drafts[slot.id] ?? shownKey ?? "";
                 key.placeholder = hasKey(slot) ? t("apiKey.saved", { end: `••••${keyHint(slot)}` }) : t("apiKey.desc");
                 key.spellcheck = false;
                 key.autocomplete = "off";
@@ -325,14 +336,29 @@ function providers() {
                 const show = document.createElement("button");
                 show.type = "button";
                 show.className = "sign";
-                show.title = t("apiKey.show");
-                show.append(eye(false));
-                show.onclick = () => {
-                    const hidden = key.type === "password";
-                    key.type = hidden ? "text" : "password";
-                    show.title = t(hidden ? "apiKey.hide" : "apiKey.show");
+                const shown = (on: boolean) => {
+                    key.type = on ? "text" : "password";
+                    show.title = t(on ? "apiKey.hide" : "apiKey.show");
                     show.textContent = "";
-                    show.append(eye(hidden));
+                    show.append(eye(on));
+                };
+                shown(!!shownKey);
+                // A key being typed is simply shown; a saved one is asked of the key store, and goes again when hidden.
+                show.onclick = async () => {
+                    const ref = keyRef(slot);
+                    if (key.type === "text") {
+                        if (revealed[ref] !== undefined && drafts[slot.id] === undefined) key.value = "";
+                        delete revealed[ref];
+                        shown(false);
+                        return;
+                    }
+                    if (!key.value && hasKey(slot)) {
+                        const full = await keyToShow(slot).catch(() => "");
+                        if (!full) return;
+                        revealed[ref] = full;
+                        key.value = full;
+                    }
+                    shown(true);
                 };
 
                 keyRow.append(key, show);

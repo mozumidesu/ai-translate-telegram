@@ -111,10 +111,10 @@ through the next one by itself. If the first one refused, a short notice says
 why, once and not with every message.
 
 Your key stays in your userscript manager's storage, apart from the settings,
-which show only its last four characters, and it goes only to its own provider.
-Requests go out through the manager, not from the page. Other people's messages
-reach your provider only when you ask for them to be translated or explained, or
-while **Use recent messages as context** is on.
+which show its last four characters until you press the eye beside it, and it
+goes only to its own provider. Requests go out through the manager, not from the
+page. Other people's messages reach your provider only when you ask for them to
+be translated or explained, or while **Use recent messages as context** is on.
 
 ## Install
 

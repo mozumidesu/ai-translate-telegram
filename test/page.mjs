@@ -550,6 +550,35 @@ check("Web K: pressed, the key is forgotten, and the field asks for one",
 await pasteKey(k, PASTED_KEY);
 await settled(k);
 
+// The eye: a saved key shown whole, in the field, until the eye is pressed again.
+const EYE = '.sheet[data-name="settings"] .providers .slot .keyrow button[title="Show the key"]';
+const EYE_OFF = '.sheet[data-name="settings"] .providers .slot .keyrow button[title="Hide the key"]';
+const keyType = page => page.evaluate(selector => __ours().querySelector(selector).type, KEY_FIELD);
+const keyAsks = page => page.evaluate(url => __gm.requests.filter(r => r.url === url).length, MODELS);
+const OTHER_KEY = "gsk_" + "Z9y8X7w6V5u4T3s2R1q0P9o8N7m6L5k4J3i2H1g0F9e8D7c6B5a4";
+await clickOurs(k, EYE);
+await k.waitForFunction(selector => __ours().querySelector(selector).value !== "", KEY_FIELD, { timeout: 5000 }).catch(() => undefined);
+check("Web K: the eye shows a saved key whole, in the field, as text", [await keyField(k), await keyType(k)], [[PASTED_KEY, SAVED_KEY], "text"]);
+const asksShown = await keyAsks(k);
+await k.evaluate(selector => __ours().querySelector(selector).dispatchEvent(new Event("change", { bubbles: true })), KEY_FIELD);
+await settled(k);
+check("Web K: left as it was, the shown key is not saved again, nor asked about",
+    [await keyAsks(k) - asksShown, await k.evaluate(() => __gm.store["ai-translate-keys"]["groq:groq"].key)], [0, PASTED_KEY]);
+await chooseProvider(k, "gemini");
+await chooseProvider(k, "groq");
+check("Web K: and stays shown while the page is redrawn", [await keyField(k), await keyType(k)], [[PASTED_KEY, SAVED_KEY], "text"]);
+await clickOurs(k, EYE_OFF);
+check("Web K: pressed again, it goes back behind its last four characters", [await keyField(k), await keyType(k)], [["", SAVED_KEY], "password"]);
+await clickOurs(k, EYE);
+await k.waitForFunction(selector => __ours().querySelector(selector).value !== "", KEY_FIELD, { timeout: 5000 }).catch(() => undefined);
+await pasteKey(k, OTHER_KEY);
+await settled(k);
+check("Web K: a key typed over the shown one is saved in its place, and hidden again",
+    [await keyField(k), await k.evaluate(() => __gm.store["ai-translate-keys"]["groq:groq"].key)],
+    [["", `Key saved: ••••${OTHER_KEY.slice(-4)}. Paste a new one to replace it.`], OTHER_KEY]);
+await pasteKey(k, PASTED_KEY);
+await settled(k);
+
 check("Web K: under Logs, the version: the plugin's, which is the core's, with no build counter",
     await ours(k, ".logs .hint"), [`AI Translate · ${coreVersion()}`]);
 check("Web K: the header's @version is that with the build counter after it, which is what a manager compares",

@@ -108,10 +108,11 @@ tiếp. Nếu cái thứ nhất từ chối, một thông báo ngắn nói vì s
 không phải mỗi tin nhắn.
 
 Khóa của bạn nằm trong bộ nhớ của trình quản lý userscript, tách khỏi phần cài
-đặt, nơi chỉ hiện bốn ký tự cuối của nó, và chỉ được gửi đến đúng nhà cung cấp
-của nó. Các yêu cầu đi ra qua trình quản lý, không phải từ trang web. Tin nhắn
-của người khác chỉ đến nhà cung cấp của bạn khi bạn yêu cầu dịch hay giải thích
-chúng, hoặc khi **Dùng các tin nhắn gần đây làm ngữ cảnh** đang bật.
+đặt, nơi chỉ hiện bốn ký tự cuối của nó cho đến khi bạn bấm vào hình con mắt bên
+cạnh, và chỉ được gửi đến đúng nhà cung cấp của nó. Các yêu cầu đi ra qua trình
+quản lý, không phải từ trang web. Tin nhắn của người khác chỉ đến nhà cung cấp
+của bạn khi bạn yêu cầu dịch hay giải thích chúng, hoặc khi **Dùng các tin nhắn
+gần đây làm ngữ cảnh** đang bật.
 
 ## Cài đặt
 

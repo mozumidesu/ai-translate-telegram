@@ -117,11 +117,11 @@ abgelehnt, sagt eine kurze Benachrichtigung, warum, einmal und nicht bei jeder
 Nachricht.
 
 Dein Schlüssel bleibt im Speicher deines Userscript-Managers, getrennt von den
-Einstellungen, die nur seine letzten vier Zeichen zeigen, und er geht nur an
-seinen eigenen Anbieter. Die Anfragen laufen über den Manager, nicht von der
-Seite aus. Die Nachrichten anderer Leute erreichen deinen Anbieter nur, wenn du
-sie übersetzen oder erklären lässt, oder solange **Letzte Nachrichten als
-Zusammenhang nutzen** eingeschaltet ist.
+Einstellungen, die seine letzten vier Zeichen zeigen, bis du auf das Auge
+daneben drückst, und er geht nur an seinen eigenen Anbieter. Die Anfragen laufen
+über den Manager, nicht von der Seite aus. Die Nachrichten anderer Leute
+erreichen deinen Anbieter nur, wenn du sie übersetzen oder erklären lässt, oder
+solange **Letzte Nachrichten als Zusammenhang nutzen** eingeschaltet ist.
 
 ## Installation
 

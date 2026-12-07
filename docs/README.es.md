@@ -112,11 +112,11 @@ el siguiente por sí sola. Si el primero la rechazó, un aviso breve dice por qu
 una vez y no con cada mensaje.
 
 Tu clave se queda en el almacenamiento de tu gestor de userscripts, aparte de
-los ajustes, que solo muestran sus cuatro últimos caracteres, y solo va a su
-propio proveedor. Las peticiones salen a través del gestor, no desde la página.
-Los mensajes de otras personas llegan a tu proveedor solo cuando pides que se
-traduzcan o se expliquen, o mientras **Usar los mensajes recientes como
-contexto** está activado.
+los ajustes, que muestran sus cuatro últimos caracteres hasta que pulsas el ojo
+de al lado, y solo va a su propio proveedor. Las peticiones salen a través del
+gestor, no desde la página. Los mensajes de otras personas llegan a tu proveedor
+solo cuando pides que se traduzcan o se expliquen, o mientras **Usar los
+mensajes recientes como contexto** está activado.
 
 ## Instalación
 

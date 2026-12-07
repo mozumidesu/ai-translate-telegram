@@ -110,11 +110,12 @@ yang berikutnya dengan sendirinya. Kalau yang pertama menolak, sebuah
 pemberitahuan singkat menyebut kenapa, sekali saja dan tidak di setiap pesan.
 
 Kunci Anda tetap di penyimpanan pengelola userscript Anda, terpisah dari
-pengaturan, yang hanya menampilkan empat karakter terakhirnya, dan kunci itu
-hanya dikirim ke penyedianya sendiri. Permintaan keluar lewat pengelola, bukan
-dari halamannya. Pesan orang lain hanya sampai ke penyedia Anda saat Anda
-meminta pesan-pesan itu diterjemahkan atau dijelaskan, atau selama **Gunakan
-pesan terbaru sebagai konteks** menyala.
+pengaturan, yang hanya menampilkan empat karakter terakhirnya sampai Anda
+menekan ikon mata di sampingnya, dan kunci itu hanya dikirim ke penyedianya
+sendiri. Permintaan keluar lewat pengelola, bukan dari halamannya. Pesan orang
+lain hanya sampai ke penyedia Anda saat Anda meminta pesan-pesan itu
+diterjemahkan atau dijelaskan, atau selama **Gunakan pesan terbaru sebagai
+konteks** menyala.
 
 ## Pemasangan
 

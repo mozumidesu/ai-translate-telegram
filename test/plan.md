@@ -21,7 +21,7 @@ offers its updates.
 1. Install Tampermonkey, then open
    `https://github.com/mozumidesu/ai-translate-telegram/raw/main/dist/ai-translate.user.js`.
    The manager shows **AI Translate**, "Unofficial." in the description,
-   the plugin's version with the build counter after it (0.3.0a.20, say),
+   the plugin's version with the build counter after it (0.3.0a.21, say),
    and offers to install. Install. With an earlier build
    already installed, the manager's own update check (Tampermonkey:
    Utilities, Check for userscript updates) offers this one instead. A copy
@@ -66,9 +66,13 @@ the keys, and asks to allow each address.
    foot. Pick Groq, paste the key with a space after it, leave the model.
    Leave the field: it empties and says "Key saved: ••••" and the key's last
    four characters, a cross stands beside it, there is no red line under the
-   key, and Logs has a "key check" line saying the key was accepted. The key
-   is never shown again, not even with the eye: the eye shows only a key
-   being typed. Typing in any field stays there: Telegram's chat box
+   key, and Logs has a "key check" line saying the key was accepted. Press
+   the eye: the whole key is in the field again, and the eye is crossed
+   through. Leave the field as it is: Logs has no new "key check" line.
+   Press the eye again: the field empties and says "Key saved: ••••" again.
+   Show it once more, paste another key over it and leave the field: the new
+   one is saved, by its own last four characters, and hidden again. Paste
+   the first key back. Typing in any field stays there: Telegram's chat box
    does not take the keys, and Escape shuts only the window. With a VPN
    that Groq turns away (a bare 403 "Forbidden"), the same key gets a plain
    line, not a red one, saying the network or region was refused, and the
@@ -87,7 +91,7 @@ the keys, and asks to allow each address.
    switched-on chat says there is none. Paste it again.
 4. Under Logs, one quiet line: "AI Translate · " and the plugin's version,
    without the build counter: 0.3.0a, where the manager's dashboard, column
-   Version, shows 0.3.0a.20.
+   Version, shows 0.3.0a.21.
    Press Logs: a window opens over the settings with Copy, Save .txt and
    Clear. Escape shuts it and leaves the settings; Escape again shuts them,
    and the chat stays open.
