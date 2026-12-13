@@ -21,8 +21,9 @@ offers its updates.
 1. Install Tampermonkey, then open
    `https://github.com/mozumidesu/ai-translate-telegram/raw/main/dist/ai-translate.user.js`.
    The manager shows **AI Translate**, "Unofficial." in the description,
-   the plugin's version with the build counter after it (0.3.0a.21, say),
-   and offers to install. Install. With an earlier build
+   the plugin's version with the build counter after it (0.3.0a.22, say),
+   the plugin's lavender mark as its icon, the one builds.zolatau.com wears
+   and not the older, deeper violet one, and offers to install. Install. With an earlier build
    already installed, the manager's own update check (Tampermonkey:
    Utilities, Check for userscript updates) offers this one instead. A copy
    from before the counter, which says 0.2.3a, was offered nothing before

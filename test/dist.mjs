@@ -30,4 +30,11 @@ const header = await readFile(join(ROOT, "dist", "ai-translate.meta.js"), "utf8"
 const script = await readFile(join(ROOT, "dist", "ai-translate.user.js"), "utf8");
 check("the script starts with the header a manager updates it from", script.startsWith(header), true);
 
+// The icon a manager shows is the plugin's mark, the one builds.zolatau.com wears: the core's
+// build/github.sh draws it, and the header kept the old violet one after that changed.
+const icon = header.match(/^\/\/ @icon\s+data:image\/svg\+xml;base64,(\S+)$/m)?.[1];
+const mark = (await readFile(join(ROOT, "ai-translate", "build", "github.sh"), "utf8"))
+    .match(/^MARK='(.*)'$/m)?.[1].replace(' class="mark"', "").replace(' aria-hidden="true"', "");
+check("the icon is the mark the builds page wears", Boolean(mark) && Buffer.from(icon ?? "", "base64").toString("utf8") === mark, true);
+
 done();

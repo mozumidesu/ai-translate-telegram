@@ -1,12 +1,12 @@
 // ==UserScript==
 // @name            AI Translate
 // @description     Unofficial. Translates your messages on Telegram Web before they are sent, and other people's when you ask, with an AI provider and your own API key
-// @version         0.3.0a.21
+// @version         0.3.0a.22
 // @author          mozumidesu
 // @namespace       https://github.com/mozumidesu/ai-translate-telegram
 // @homepageURL     https://github.com/mozumidesu/ai-translate-telegram
 // @supportURL      https://github.com/mozumidesu/ai-translate-telegram/issues
-// @icon            data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgOTYgOTYwIDk2MCI+PHJlY3QgeD0iMCIgeT0iOTYiIHdpZHRoPSI5NjAiIGhlaWdodD0iOTYwIiByeD0iMjAwIiBmaWxsPSIjOEIyQkZGIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgOTYpIHNjYWxlKC44KSIgZmlsbD0iI2ZmZiIgZD0ibTQ3NSA5NzYgMTgxLTQ4MGg4MmwxODYgNDgwaC04N2wtNDEtMTI2SDYwNGwtNDcgMTI2aC04MlptMTUxLTE5NmgxNDJsLTcwLTE5NGgtMmwtNzAgMTk0Wm0tNDY2IDc2LTU1LTU1IDIwNC0yMDRxLTM4LTQ0LTY3LjUtODguNVQxOTAgNDE2aDg3cTE3IDMzIDM3LjUgNjIuNVQzNjEgNTM5cTQ1LTQ3IDc1LTk3LjVUNDg3IDMzNkg0MHYtODBoMjgwdi04MGg4MHY4MGgyODB2ODBINTY3cS0yMiA2OS01OC41IDEzNS41VDQxOSA1OThsOTggOTktMzAgODEtMTI3LTEyMi0yMDAgMjAwWiIvPjwvc3ZnPg==
+// @icon            data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTIwIDEyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNDNEI1RkQiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iI0E3OEJGQSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzdDNUNGMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSIxMTIiIGhlaWdodD0iMTEyIiByeD0iMzAiIGZpbGw9InVybCgjZykiLz48c3ZnIHg9IjI5IiB5PSIyOSIgd2lkdGg9IjYyIiBoZWlnaHQ9IjYyIiB2aWV3Qm94PSIwIDk2IDk2MCA5NjAiPjxwYXRoIGZpbGw9IiNGRkZGRkYiIGQ9Im00NzUgOTc2IDE4MS00ODBoODJsMTg2IDQ4MGgtODdsLTQxLTEyNkg2MDRsLTQ3IDEyNmgtODJabTE1MS0xOTZoMTQybC03MC0xOTRoLTJsLTcwIDE5NFptLTQ2NiA3Ni01NS01NSAyMDQtMjA0cS0zOC00NC02Ny41LTg4LjVUMTkwIDQxNmg4N3ExNyAzMyAzNy41IDYyLjVUMzYxIDUzOXE0NS00NyA3NS05Ny41VDQ4NyAzMzZINDB2LTgwaDI4MHYtODBoODB2ODBoMjgwdjgwSDU2N3EtMjIgNjktNTguNSAxMzUuNVQ0MTkgNTk4bDk4IDk5LTMwIDgxLTEyNy0xMjItMjAwIDIwMFoiLz48L3N2Zz48L3N2Zz4=
 // @updateURL       https://raw.githubusercontent.com/mozumidesu/ai-translate-telegram/main/dist/ai-translate.meta.js
 // @downloadURL     https://raw.githubusercontent.com/mozumidesu/ai-translate-telegram/main/dist/ai-translate.user.js
 // @license         GPL-3.0-or-later
@@ -4689,9 +4689,11 @@ IMPORTANT: your previous answer did not contain each placeholder (${tokens.join(
   var POLISH_RULE = "Never 'polish' the writing: keep its capitals and its punctuation as they are, and add none it does not have. Above all no question mark: a sentence that opens with 'when', 'where' or 'how' is often an ordinary statement, so keep it one, in its word order as well as its mark.";
   var DASH_RULE = 'Never add a dash the writer did not type: where the original holds its parts together with a comma, with a word such as "or", or with nothing at all, hold them together the same way.';
   var TYPED_DASH_RULE = `A dash the writer did type goes out exactly as they typed it, the character and the spaces alike, however the target language would rather punctuate it: "позвони мне - я дома" is "call me - I'm home", never a long dash and never a comma in its place.`;
+  var WHOLE_PHRASE_RULE = "Working out the intent is for words that are missing or misspelt, never for words that are there: a phrase that reads oddly but is whole keeps everything it names, and is never traded for a smoother sentence about something else.";
   var STRETCH_RULE = 'A bare sound the writer drew out, one that is no word, keeps its sound and its length wherever the other language makes the same sound for the same feeling: Russian "Ооо" of surprise or delight is "Ooo", never "Oh"; "Ааа" is "Aaa", "Ммм" is "Mmm", and the same the other way round. Three letters stay three.';
   var DRAWN_WORD_RULE = 'A word the writer drew out is still that word, not a sound: translate the word, then draw the translation out the way a native speaker of that language would. English "nooo" is Russian "нееет", "yesss" is "дааа", and the same the other way round; Japanese draws a word out with ー. Copying the sound of its letters gives another word or none: "nooo" is never "нууу" or "нооо".';
   var ASPECT_RULE = `Keep whether the action was finished. A Russian perfective past with no time given reports a result: "Я прочитал Библию" is "I've read the Bible", "посмотрел" is "I've watched it". English needs that "have" most of all where the past is spelled like the present (read, put, cut, set, quit), or "I read the Bible" reads as a habit. With a time stated it is the plain past: "прочитал вчера" is "read it yesterday". The prefix по- with no result in view means a while or a bit: "почитал Библию" is "I read the Bible for a bit", "погуляли" is "we went for a walk". Translating the other way, choose the aspect the tense implies.`;
+  var OBLIGATION_RULE = `An obligation stays an obligation. English "I'll have to", "I need to" and "I must" say the writer is bound to do it: "I'll have to wait a bit" is "Мне придётся немного подождать", never a plain "Я немного подожду", which only says what will happen. The other way round, "придётся", "надо", "нужно" and "должен" are never a plain future either.`;
   var SHOUTED = /\p{Lu}{2,}(?:[^\p{L}\p{N}\n]+\p{Lu}{2,})+|\p{Lu}{4,}/u;
   function lostShouting(message, answer, target) {
     if (languageNamed(target)?.cased === false) return false;
@@ -4841,7 +4843,8 @@ IMPORTANT: your previous answer did not contain each placeholder (${tokens.join(
   var CREDIT_OR_BLAME = /(?<!\p{L})(?:благодаря|из-за|из за)(?!\p{L})|\b(?:thanks to|because of)\b/iu;
   var MEASURE_WORD = new RegExp("(?<!\\p{L})(?:(?:пол)?час(?:а|ов|ик|ика|ок|очек)?|(?:пол)?минут\\p{L}*|мин|секунд\\p{L}*|сек|сутк\\p{L}*|сутки|день|дня|дней|дни|денёк|ночь|ночи|недел\\p{L}*|месяц\\p{L}*|(?:пол)?года?|годик\\p{L}*|лет|километр\\p{L}*|км|метр\\p{L}*|шаг\\p{L}*|литр\\p{L}*|килограмм\\p{L}*|кг|кило|штук\\p{L}*|рубл\\p{L}*|доллар\\p{L}*|евро|бакс\\p{L}*|hours?|hrs?|minutes?|mins?|seconds?|secs?|days?|nights?|weeks?|months?|years?|yrs?|miles?|km|kilomet(?:er|re)s?|met(?:er|re)s?|steps?|lit(?:er|re)s?|kilos?|kg|pounds?|lbs|dollars?|bucks|euros?)(?!\\p{L})|\\d\\s*(?:ч|м|мин|д|h|m|min|d|km|км|kg|кг)(?!\\p{L})", "iu");
   var RUSSIAN_PAST = /(?<!\p{L})(?!(?:лол|дела|дело|школа|мало|сила|тело|тепло|весело|зло|стол|пол|футбол|кило)(?!\p{L}))\p{Script=Cyrillic}{2,}(?:л|ла|ло|ли|лся|лась|лось|лись)(?!\p{L})|(?<!\p{L})(?:мог|смог|помог|лёг|лег|привык|исчез|умер|принёс|принес|шла|шло|шли|ел|ела|ели)(?!\p{L})/iu;
-  var ENGLISH_PAST = /\b(?:\w+ed|was|were|did|done|had|has|have|been|went|gone|got|gotten|saw|seen|made|came|took|taken|gave|given|told|said|found|left|bought|ate|eaten|wrote|written|sent|thought|knew|known|heard|felt|kept|lost|met|paid|put|read|ran|sat|slept|spent|stood|understood|won|broke|broken|chose|drove|fell|forgot|forgotten|began|begun|brought|caught|taught|built|quit|cut|set)\b|\w(?:'ve|’ve|'d|’d)\b/i;
+  var ENGLISH_PAST = /\b(?:\w+(?<!e)ed|agreed|was|were|did|done|had|has(?!\s+to\b)|have(?!\s+to\b)|been|went|gone|got|gotten|saw|seen|made|came|took|taken|gave|given|told|said|found|left|bought|ate|eaten|wrote|written|sent|thought|knew|known|heard|felt|kept|lost|met|paid|put|read|ran|sat|slept|spent|stood|understood|won|broke|broken|chose|drove|fell|forgot|forgotten|began|begun|brought|caught|taught|built|quit|cut|set)\b|\w(?:'ve|’ve|'d|’d)\b/i;
+  var OBLIGATION = /(?<!\p{L})(?:придётся|придется|пришлось|приходится|надо|нужно|должен|должна|должно|должны|обязан\p{L}*)(?!\p{L})|\b(?:(?:have|has|had|having|need|needs|needed|got)\s+to|must|gotta)\b/iu;
   var THIRD_PERSON = /(?<!\p{L})(?:он|она|оно|они|его|ему|её|ее|ей|им|их|ими|него|нему|ним|нём|неё|нее|ней|них|ними)(?!\p{L})|\b(?:he|him|his|she|her|they|them)\b/iu;
   var PRAISE = /(?<!\p{L})(?:молод(?:ец|цы|чина|чинка|чик)|умниц\p{L}*|так держать)(?!\p{L})|\b(?:well done|good job|great job|nice job|nice one|good work|great work|way to go|proud of you|bravo)\b/iu;
   var SECOND_PERSON = /(?<!\p{L})(?:ты|ти|тебя|тебе|тобі|тобой|тобою|тво[йяёеиюєї]\p{L}*|твій|вы|ви|вас|вам|вами|ваш\p{L}*)(?!\p{L})|\b(?:you|your|yours|yourself|yourselves|ya|u|ur|y'all)\b/iu;
@@ -4853,6 +4856,7 @@ IMPORTANT: your previous answer did not contain each placeholder (${tokens.join(
       kind === "sent" && russian && CREDIT_OR_BLAME.test(plain) ? CREDIT_RULE : "",
       russian && MEASURE_WORD.test(plain) ? MEASURE_RULE : "",
       russian && (RUSSIAN_PAST.test(plain) || has.declines && ENGLISH_PAST.test(plain)) ? ASPECT_RULE : "",
+      russian && OBLIGATION.test(plain) ? OBLIGATION_RULE : "",
       russian && THIRD_PERSON.test(plain) ? PRONOUN_CASE_RULE : "",
       russian && PRAISE.test(plain) ? PRAISE_RULE : "",
       kind === "sent" && WRITERS_DASH.test(text) ? TYPED_DASH_RULE : "",
@@ -4996,6 +5000,7 @@ IMPORTANT: your previous answer did not contain each placeholder (${tokens.join(
       "Meaning comes first:",
       `- ${NOT_AN_INSTRUCTION_RULE}`,
       "- Translate what the person meant, not word by word. Chat is full of slang, typos, dropped words and missing accents: work out the intent and say it the way it would be said.",
+      `- ${WHOLE_PHRASE_RULE}`,
       `- Most words have several senses; take the one the sentence needs, not the first one in the dictionary. To "leak" a chat is to pass it on to other people, to "hoard" attention is to keep it all to yourself, "I don't mind" means "that is fine with me" and never "I don't care", "comfy" is cosy rather than convenient.`,
       '- An English phrasal verb means what the words mean together, never what the verb means alone: something "wearing me down" is tiring me out (Russian "выматывает"), to "put up with" is to tolerate, to "come across" is to seem.',
       `- ${SENSE_RULE}`,
@@ -7035,8 +7040,8 @@ ${sent}`;
   }
 
   // src/version.ts
-  var SCRIPT_VERSION = `${VERSION}.${21}`;
-  var BUILD_NAME = `${VERSION} (${"15a551a"}-${21})`;
+  var SCRIPT_VERSION = `${VERSION}.${22}`;
+  var BUILD_NAME = `${VERSION} (${"185d9ef"}-${22})`;
 
   // src/feedback.ts
   var PROJECT_PAGE = "https://github.com/mozumidesu/ai-translate-telegram";
