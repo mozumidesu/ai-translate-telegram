@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name            AI Translate
 // @description     Unofficial. Translates your messages on Telegram Web before they are sent, and other people's when you ask, with an AI provider and your own API key
-// @version         0.3.0a.23
+// @version         0.3.0a.24
 // @author          mozumidesu
 // @namespace       https://github.com/mozumidesu/ai-translate-telegram
 // @homepageURL     https://github.com/mozumidesu/ai-translate-telegram
@@ -4973,6 +4973,7 @@ IMPORTANT: your previous answer did not contain each placeholder (${tokens.join(
       ""
     ].join("\n");
   }
+  var CONVERSATION_LANGUAGE_RULE = (target) => `The conversation above may be in another language, the writer's own lines marked Me included: those may have been translated before they went out. It says nothing about the message, which is written in ${target}, and the corrected message stays in ${target}. Putting it into the language of the conversation is a translation, not a correction.`;
   function explainPrompt(target) {
     return [
       `You are explaining one ${appName()} message to someone who does not understand it. Write your answer in ${target}.`,
@@ -5384,7 +5385,9 @@ ${several ? rule.replace("the message below", "the messages below") : rule}` : "
         lines2.unshift(`${m.authorId === me2 ? "Me" : name || "Them"}: ${content.join("")}`);
       }
       if (lines2.length)
-        conversation = "\n\nRecent messages in this conversation, for context only. Do not translate them, do not repeat them, do not answer them. Use them only to understand what the text below refers to:\n" + lines2.join("\n");
+        conversation = "\n\nRecent messages in this conversation, for context only. Do not translate them, do not repeat them, do not answer them. Use them only to understand what the text below refers to:\n" + lines2.join("\n") + (about.kind === "correct" ? `
+
+${CONVERSATION_LANGUAGE_RULE(config().sentLanguage)}` : "");
     }
     for (const word of namesIn(about.text ?? "", channelId)) protectedWords.add(word);
     const names2 = protectedWords.size ? `
@@ -7043,8 +7046,8 @@ ${sent}`;
   }
 
   // src/version.ts
-  var SCRIPT_VERSION = `${VERSION}.${23}`;
-  var BUILD_NAME = `${VERSION} (${"ef86fe9"}-${23})`;
+  var SCRIPT_VERSION = `${VERSION}.${24}`;
+  var BUILD_NAME = `${VERSION} (${"4d5dde9"}-${24})`;
 
   // src/feedback.ts
   var PROJECT_PAGE = "https://github.com/mozumidesu/ai-translate-telegram";
