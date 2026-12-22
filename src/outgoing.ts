@@ -14,7 +14,8 @@ import { config } from "../ai-translate/core/host";
 import { keepPieces } from "../ai-translate/core/keep";
 import { looksLikeOwnAttempt } from "../ai-translate/core/learn";
 import { t } from "../ai-translate/core/locales";
-import { modelOf, readSlots } from "../ai-translate/core/slots";
+import { baseUrlOf, hasKey, isReady, modelOf, OTHER, readSlots } from "../ai-translate/core/slots";
+import { keysSettled } from "../ai-translate/core/vault";
 import { collectContext, isJustAName, isNotWorthTranslating, notify, scriptShare, translate } from "../ai-translate/core/translate";
 import { type Entity, type Formatted, toMarked } from "./formatted";
 import { askForCorrection } from "./learn";
@@ -117,6 +118,18 @@ export function asWritten(chatId: string, text: string, entities: Entity[]): For
     return out;
 }
 
+/** Whatever changes the answer or its formatting, never the API key itself. */
+function outgoingKey(chatId: string, text: string, entities: Entity[]) {
+    const c = config();
+    const [first, ...backups] = readSlots();
+    const routes = [first, ...backups.filter(isReady)].map(slot => [
+        slot.provider, modelOf(slot), slot.provider === OTHER ? baseUrlOf(slot).replace(/\/+$/, "") : ""
+    ]);
+    return JSON.stringify([chatId, c.sentLanguage, c.extraInstructions, c.formality, c.gender, c.glossary, c.useContext,
+        hasKey(first), routes, text,
+        entities.map(e => [e.kind, e.offset, e.length, e.url, e.userId, e.documentId, e.language])]);
+}
+
 /**
  * The message as it should go: translated, or undefined to send it as typed.
  * Throws Held when it must not go.
@@ -124,12 +137,10 @@ export function asWritten(chatId: string, text: string, entities: Entity[]): For
 export async function translateOutgoing(chatId: string, text: string, entities: Entity[]): Promise<Formatted | undefined> {
     if (!wouldTranslate(chatId, text, entities)) return undefined;
 
-    // Whatever changes the answer, or what goes back with it: the language, a link's address, whom a mention names.
-    const c = config();
-    const first = readSlots()[0];
-    const key = JSON.stringify([chatId, c.sentLanguage, c.extraInstructions, c.formality, c.gender, c.glossary, c.useContext,
-        first.provider, modelOf(first), text,
-        entities.map(e => [e.kind, e.offset, e.length, e.url, e.userId, e.documentId, e.language])]);
+    // fresh() may still be reading keys from another tab. Match the route
+    // the core will actually use, not the previous vault state.
+    await keysSettled();
+    const key = outgoingKey(chatId, text, entities);
     const known = remembered.get(key);
     if (known) return known;
 
@@ -141,7 +152,8 @@ export async function translateOutgoing(chatId: string, text: string, entities: 
             try {
                 const result = await translateInTime(marked.marked, collectContext(chatId, undefined, undefined, { kind: "sent", text: marked.marked }));
                 const back = marked.back(result.text);
-                remember(key, back);
+                // Do not populate the old outgoing cache after settings changed while waiting.
+                if (key === outgoingKey(chatId, text, entities)) remember(key, back);
                 // What was typed, for the line under the sent message while Show the original is on.
                 noteUnder(chatId, back.text, { kind: "original", text, entities });
                 return back;

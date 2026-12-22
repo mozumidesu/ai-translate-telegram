@@ -73,7 +73,7 @@ check("and written back with what they carried", toK(fromK({ _: "messageEntityBl
 reset();
 provider.reply = () => "[ru] this is **very** important";
 await K.type("это очень важно", [{ _: "messageEntityBold", offset: 4, length: 5 }]);
-await settle();
+for (let i=0; i<10 && !sent().length; i++) await settle();
 const [typed] = sent();
 check("what was typed is sent translated", typed?.args[0].text, "this is very important");
 check("with the bold over the translated word, in the layer's shape", typed?.args[0].entities, [{ _: "messageEntityBold", offset: 8, length: 4 }]);
@@ -273,4 +273,39 @@ check("Web K: changed style affects repeated outgoing message",[provider.asked.l
 await K.type(stylePhrase);
 await settle();
 check("Web K: unchanged style deduplicates",[provider.asked.length,sent().at(-1)?.args[0].text],[2,"new style"]);
+
+// Cached outgoing messages must follow the configured Other address, not the
+// last reply for the same text and model.
+reset();
+const prefs = store["ai-translate-settings"];
+const slot = (url, model="same-model") => ({id:"route-main",provider:"openai",keys:{openai:"fake-key"},models:{openai:model},baseUrls:{openai:url}});
+let phrase = "давай проверим новый адрес сегодня";
+prefs.providerSlots = JSON.stringify([slot("https://first.invalid/v1")]);
+provider.reply = () => "[ru] First endpoint";
+await K.type(phrase);
+await settle();
+prefs.providerSlots = JSON.stringify([slot("https://second.invalid/v1")]);
+provider.reply = () => "[ru] Second endpoint";
+await K.type(phrase);
+await settle();
+check("webk: changing Other address updates outgoing text", [provider.asked.length,sent().map(m=>m.args[0].text)], [2,["first endpoint","second endpoint"]]);
+await K.type(phrase);
+await settle();
+check("webk: unchanged endpoint keeps outgoing dedup", [provider.asked.length, sent().map(m=>m.args[0].text).at(-1)], [2,"second endpoint"]);
+reset();
+phrase = "сравним резервные варианты позднее";
+const main = {id:"route-failing",provider:"groq",keys:{groq:"fake-key"},models:{groq:"test-primary"}};
+const backup = (url,model) => ({...slot(url,model),id:"route-backup"});
+prefs.providerSlots = JSON.stringify([main,backup("https://first.invalid/v1","old-backup")]);
+provider.reply = (_message,body) => body.model==="test-primary" ? 401 : "[ru] First fallback";
+await K.type(phrase);
+await settle();
+const beforeBackupChange=provider.asked.length;
+prefs.providerSlots = JSON.stringify([main,backup("https://second.invalid/v1","new-backup")]);
+provider.reply = (_message,body) => body.model==="test-primary" ? 401 : "[ru] Second fallback";
+await K.type(phrase);
+await settle();
+check("webk: changing backup route refreshes outgoing cache", [sent().map(m=>m.args[0].text),provider.asked.length>beforeBackupChange], [["first fallback","second fallback"],true]);
+delete prefs.providerSlots;
+
 done();

@@ -77,7 +77,7 @@ const read = A.markRead();
 worker.postMessage({ payloads: [message, read] });
 
 check("a call beside it goes at once", sentNames(), ["markMessageListRead"]);
-await settle();
+for (let i=0; i<10 && worker.sent.length<2; i++) await settle();
 check("the message goes once it is translated", sentNames(), ["markMessageListRead", "sendMessage"]);
 const out = worker.sent[1].payloads[0];
 check("the model was shown the formatting as marks", provider.lastMessage, "это **очень** важно");
@@ -336,4 +336,39 @@ worker.postMessage({payloads:[A.paidSend(paidText,{id:9901})]});
 await settle();
 check("paid preview context changes without a duplicate call",[provider.asked.length,worker.sent.map(m=>m.payloads[0].args[0].text)],[1,["paid context translation","paid context translation"]]);
 store["ai-translate-settings"].useContext=false;
+
+// Cached outgoing messages must follow the configured Other address, not the
+// last reply for the same text and model.
+reset();
+const prefs = store["ai-translate-settings"];
+const slot = (url, model="same-model") => ({id:"route-main",provider:"openai",keys:{openai:"fake-key"},models:{openai:model},baseUrls:{openai:url}});
+let phrase = "давай проверим новый адрес сегодня";
+prefs.providerSlots = JSON.stringify([slot("https://first.invalid/v1")]);
+provider.reply = () => "[ru] First endpoint";
+worker.postMessage({payloads:[A.typed(phrase)]});
+await settle();
+prefs.providerSlots = JSON.stringify([slot("https://second.invalid/v1")]);
+provider.reply = () => "[ru] Second endpoint";
+worker.postMessage({payloads:[A.typed(phrase)]});
+await settle();
+check("weba: changing Other address updates outgoing text", [provider.asked.length,worker.sent.map(m=>m.payloads[0].args[0].text)], [2,["first endpoint","second endpoint"]]);
+worker.postMessage({payloads:[A.typed(phrase)]});
+await settle();
+check("weba: unchanged endpoint keeps outgoing dedup", [provider.asked.length, worker.sent.map(m=>m.payloads[0].args[0].text).at(-1)], [2,"second endpoint"]);
+reset();
+phrase = "сравним резервные варианты позднее";
+const main = {id:"route-failing",provider:"groq",keys:{groq:"fake-key"},models:{groq:"test-primary"}};
+const backup = (url,model) => ({...slot(url,model),id:"route-backup"});
+prefs.providerSlots = JSON.stringify([main,backup("https://first.invalid/v1","old-backup")]);
+provider.reply = (_message,body) => body.model==="test-primary" ? 401 : "[ru] First fallback";
+worker.postMessage({payloads:[A.typed(phrase)]});
+await settle();
+const beforeBackupChange=provider.asked.length;
+prefs.providerSlots = JSON.stringify([main,backup("https://second.invalid/v1","new-backup")]);
+provider.reply = (_message,body) => body.model==="test-primary" ? 401 : "[ru] Second fallback";
+worker.postMessage({payloads:[A.typed(phrase)]});
+await settle();
+check("weba: changing backup route refreshes outgoing cache", [worker.sent.map(m=>m.payloads[0].args[0].text),provider.asked.length>beforeBackupChange], [["first fallback","second fallback"],true]);
+delete prefs.providerSlots;
+
 done();

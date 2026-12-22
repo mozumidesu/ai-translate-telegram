@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name            AI Translate
 // @description     Unofficial. Translates your messages on Telegram Web before they are sent, and other people's when you ask, with an AI provider and your own API key
-// @version         0.3.0a.25
+// @version         0.3.1a.26
 // @author          mozumidesu
 // @namespace       https://github.com/mozumidesu/ai-translate-telegram
 // @homepageURL     https://github.com/mozumidesu/ai-translate-telegram
@@ -132,6 +132,7 @@
     "apiKey.showWhy": "It will stay in the plugin settings until you hide it or close them. If you did not just press the eye there yourself, keep it hidden: another plugin may be asking for it.",
     "apiKey.keepHidden": "Keep it hidden",
     "model.name": "Model",
+    "model.recommended": "Recommended model",
     "model.desc": "Check the provider's current model list and pick a small, fast one: translation needs speed, not reasoning power",
     "baseUrl.name": "Base URL",
     "baseUrl.desc": "Address of any OpenAI-compatible API, without the /chat/completions part, for example https://openrouter.ai/api/v1 or https://api.openai.com/v1",
@@ -156,7 +157,7 @@
     "context.desc": "Sends the last few messages of the conversation with each request, so short replies like 'yes' or 'it won't paste' are understood correctly. Costs a little more of your provider's quota",
     "formality.name": "How to address people",
     "formality.desc": "Most languages have a familiar and a polite form of 'you'. This decides which one your translated messages use",
-    "formality.match": "The same way I did (follow my own wording)",
+    "formality.match": "Match my wording",
     "formality.informal": "Always informally",
     "formality.formal": "Always politely",
     "panel.title": "AI Translate",
@@ -171,6 +172,7 @@
     "panel.thisChat": "this chat",
     "message.translatedFrom": "Translated from {language}",
     "message.hide": "Hide",
+    "message.edited": "Message edited. Translate again.",
     "message.youWrote": "you wrote:",
     "message.correct": "AI Learn",
     "message.fine": "nothing to correct here",
@@ -298,6 +300,7 @@
     "logs.saved": "Saved with your downloads.",
     "logs.saveFailed": "Could not save the file. Copy the text instead.",
     "logs.clear": "Clear",
+    "section.providers": "Providers",
     "section.behaviour": "Behaviour",
     "section.translation": "Translation",
     "section.look": "Appearance",
@@ -334,6 +337,7 @@
     "apiKey.showWhy": "Он будет виден в настройках плагина, пока вы не скроете его или не закроете их. Если вы сами только что не нажимали там на глаз, не показывайте его: ключ может запрашивать другой плагин.",
     "apiKey.keepHidden": "Оставить скрытым",
     "model.name": "Модель",
+    "model.recommended": "Рекомендуемая модель",
     "model.desc": "Посмотрите актуальный список моделей провайдера и выберите небольшую и быструю: переводу нужна скорость, а не глубина рассуждений",
     "baseUrl.name": "Адрес API",
     "baseUrl.desc": "Адрес любого API, совместимого с OpenAI, без части /chat/completions, например https://openrouter.ai/api/v1 или https://api.openai.com/v1",
@@ -358,7 +362,7 @@
     "context.desc": "Передаёт вместе с запросом несколько предыдущих сообщений переписки, чтобы короткие реплики вроде «да» или «не вставляется» понимались правильно. Немного увеличивает расход квоты провайдера",
     "formality.name": "Как обращаться к собеседнику",
     "formality.desc": "В большинстве языков есть обращение на «ты» и на «вы». Здесь выбирается, какое использовать в переводе ваших сообщений",
-    "formality.match": "Так же, как я (повторять моё обращение)",
+    "formality.match": "Как у меня",
     "formality.informal": "Всегда на «ты»",
     "formality.formal": "Всегда на «вы»",
     "panel.title": "AI Translate",
@@ -373,6 +377,7 @@
     "panel.thisChat": "этом чате",
     "message.translatedFrom": "Переведено с {language}",
     "message.hide": "Скрыть",
+    "message.edited": "Сообщение изменено. Переведите заново.",
     "message.youWrote": "вы написали:",
     "message.correct": "Исправить",
     "message.fine": "здесь нечего исправлять",
@@ -498,6 +503,7 @@
     "logs.saved": "Сохранено вместе с загрузками.",
     "logs.saveFailed": "Сохранить файл не удалось. Скопируйте текст.",
     "logs.clear": "Очистить",
+    "section.providers": "Провайдеры",
     "section.behaviour": "Поведение",
     "section.translation": "Перевод",
     "section.look": "Вид",
@@ -534,6 +540,7 @@
     "apiKey.showWhy": "Він буде видимий у налаштуваннях плагіна, доки ви не сховаєте його або не закриєте їх. Якщо ви щойно самі не натискали там на око, не показуйте його: ключ може запитувати інший плагін.",
     "apiKey.keepHidden": "Залишити схованим",
     "model.name": "Модель",
+    "model.recommended": "Рекомендована модель",
     "model.desc": "Подивіться актуальний перелік моделей провайдера й оберіть невелику та швидку: перекладу потрібна швидкість, а не глибина міркувань",
     "baseUrl.name": "Адреса API",
     "baseUrl.desc": "Адреса будь-якого API, сумісного з OpenAI, без частини /chat/completions, наприклад https://openrouter.ai/api/v1 або https://api.openai.com/v1",
@@ -558,7 +565,7 @@
     "context.desc": "Передає разом із запитом кілька попередніх повідомлень листування, щоб короткі репліки на кшталт «так» або «не вставляється» розумілися правильно. Трохи збільшує витрату квоти провайдера",
     "formality.name": "Як звертатися до співрозмовника",
     "formality.desc": "У більшості мов є звертання на «ти» і на «ви». Тут обирається, яке використовувати в перекладі ваших повідомлень",
-    "formality.match": "Так само, як я (повторювати моє звертання)",
+    "formality.match": "Як у мене",
     "formality.informal": "Завжди на «ти»",
     "formality.formal": "Завжди на «ви»",
     "panel.title": "AI Translate",
@@ -573,6 +580,7 @@
     "panel.thisChat": "цьому чаті",
     "message.translatedFrom": "Перекладено з {language}",
     "message.hide": "Сховати",
+    "message.edited": "Повідомлення змінено. Перекладіть знову.",
     "message.youWrote": "ви написали:",
     "message.correct": "Виправити",
     "message.fine": "тут нема чого виправляти",
@@ -698,6 +706,7 @@
     "logs.saved": "Збережено разом із завантаженнями.",
     "logs.saveFailed": "Зберегти файл не вдалося. Скопіюйте текст.",
     "logs.clear": "Очистити",
+    "section.providers": "Провайдери",
     "section.behaviour": "Поведінка",
     "section.translation": "Переклад",
     "section.look": "Вигляд",
@@ -734,6 +743,7 @@
     "apiKey.showWhy": "Va rămâne vizibilă în setările pluginului până o ascunzi sau le închizi. Dacă nu tu ai apăsat chiar acum pe ochi acolo, las-o ascunsă: poate că o cere alt plugin.",
     "apiKey.keepHidden": "Las-o ascunsă",
     "model.name": "Model",
+    "model.recommended": "Model recomandat",
     "model.desc": "Verifică lista actuală de modele a furnizorului și alege unul mic și rapid: traducerea are nevoie de viteză, nu de putere de raționament",
     "baseUrl.name": "Adresă API",
     "baseUrl.desc": "Adresa oricărui API compatibil cu OpenAI, fără partea /chat/completions, de exemplu https://openrouter.ai/api/v1 sau https://api.openai.com/v1",
@@ -758,7 +768,7 @@
     "context.desc": "Trimite împreună cu cererea ultimele câteva mesaje din conversație, ca replicile scurte precum „da” sau „nu se lipește” să fie înțelese corect. Consumă puțin mai mult din cota furnizorului",
     "formality.name": "Cum te adresezi",
     "formality.desc": "Majoritatea limbilor au o formă familiară și una politicoasă de adresare. Aici se alege care se folosește în traducerile mesajelor tale",
-    "formality.match": "La fel ca mine (păstrează felul în care am scris)",
+    "formality.match": "Ca în original",
     "formality.informal": "Întotdeauna familiar",
     "formality.formal": "Întotdeauna politicos",
     "panel.title": "AI Translate",
@@ -773,6 +783,7 @@
     "panel.thisChat": "această conversație",
     "message.translatedFrom": "Tradus din {language}",
     "message.hide": "Ascunde",
+    "message.edited": "Mesaj modificat. Traduceți din nou.",
     "message.youWrote": "ai scris:",
     "message.correct": "Corectează",
     "message.fine": "nu e nimic de corectat aici",
@@ -898,6 +909,7 @@
     "logs.saved": "Salvat împreună cu descărcările.",
     "logs.saveFailed": "Fișierul nu a putut fi salvat. Copiază textul.",
     "logs.clear": "Golește",
+    "section.providers": "Furnizori",
     "section.behaviour": "Comportament",
     "section.translation": "Traducere",
     "section.look": "Aspect",
@@ -934,6 +946,7 @@
     "apiKey.showWhy": "Er bleibt in den Plugin-Einstellungen sichtbar, bis du ihn verbirgst oder sie schließt. Wenn du nicht gerade selbst dort auf das Auge gedrückt hast, lass ihn verborgen: Vielleicht fragt ein anderes Plugin danach.",
     "apiKey.keepHidden": "Verborgen lassen",
     "model.name": "Modell",
+    "model.recommended": "Empfohlenes Modell",
     "model.desc": "Sieh dir die aktuelle Modellliste des Anbieters an und nimm ein kleines, schnelles Modell: Übersetzen braucht Tempo, keine Denkleistung",
     "baseUrl.name": "API-Adresse",
     "baseUrl.desc": "Adresse einer beliebigen OpenAI-kompatiblen API ohne den Teil /chat/completions, zum Beispiel https://openrouter.ai/api/v1 oder https://api.openai.com/v1",
@@ -958,7 +971,7 @@
     "context.desc": "Schickt die letzten Nachrichten des Gesprächs mit jeder Anfrage mit, damit kurze Antworten wie „ja“ oder „geht nicht rein“ richtig verstanden werden. Verbraucht etwas mehr vom Kontingent des Anbieters",
     "formality.name": "Wie du die Leute ansprichst",
     "formality.desc": "Die meisten Sprachen haben eine vertraute und eine höfliche Anredeform. Hier wird gewählt, welche in der Übersetzung deiner Nachrichten steht",
-    "formality.match": "So wie ich (meine eigene Anrede übernehmen)",
+    "formality.match": "Wie im Original",
     "formality.informal": "Immer vertraut",
     "formality.formal": "Immer höflich",
     "panel.title": "AI Translate",
@@ -973,6 +986,7 @@
     "panel.thisChat": "diesem Chat",
     "message.translatedFrom": "Übersetzt aus dem {language}",
     "message.hide": "Ausblenden",
+    "message.edited": "Nachricht bearbeitet. Erneut übersetzen.",
     "message.youWrote": "du hast geschrieben:",
     "message.correct": "Korrigieren",
     "message.fine": "hier gibt es nichts zu korrigieren",
@@ -1098,6 +1112,7 @@
     "logs.saved": "Bei den Downloads gespeichert.",
     "logs.saveFailed": "Die Datei ließ sich nicht speichern. Kopiere stattdessen den Text.",
     "logs.clear": "Leeren",
+    "section.providers": "Anbieter",
     "section.behaviour": "Verhalten",
     "section.translation": "Übersetzung",
     "section.look": "Darstellung",
@@ -1134,6 +1149,7 @@
     "apiKey.showWhy": "Quedará a la vista en los ajustes del plugin hasta que la ocultes o los cierres. Si no acabas de pulsar tú el ojo ahí, déjala oculta: puede que otro plugin la esté pidiendo.",
     "apiKey.keepHidden": "Dejarla oculta",
     "model.name": "Modelo",
+    "model.recommended": "Modelo recomendado",
     "model.desc": "Consulta la lista actual de modelos del proveedor y elige uno pequeño y rápido: traducir necesita velocidad, no capacidad de razonamiento",
     "baseUrl.name": "Dirección de la API",
     "baseUrl.desc": "Dirección de cualquier API compatible con OpenAI, sin la parte /chat/completions, por ejemplo https://openrouter.ai/api/v1 o https://api.openai.com/v1",
@@ -1158,7 +1174,7 @@
     "context.desc": "Envía los últimos mensajes de la conversación con cada petición, para que respuestas cortas como «sí» o «no se pega» se entiendan bien. Consume algo más de la cuota del proveedor",
     "formality.name": "Cómo tratar a la gente",
     "formality.desc": "La mayoría de los idiomas tiene una forma familiar y otra cortés de tratamiento. Aquí se elige cuál usan tus mensajes traducidos",
-    "formality.match": "Igual que yo (seguir como lo escribí)",
+    "formality.match": "Igual que yo",
     "formality.informal": "Siempre de tú",
     "formality.formal": "Siempre de usted",
     "panel.title": "AI Translate",
@@ -1173,6 +1189,7 @@
     "panel.thisChat": "esta conversación",
     "message.translatedFrom": "Traducido {language}",
     "message.hide": "Ocultar",
+    "message.edited": "Mensaje editado. Vuelve a traducirlo.",
     "message.youWrote": "escribiste:",
     "message.correct": "Corregir",
     "message.fine": "aquí no hay nada que corregir",
@@ -1298,6 +1315,7 @@
     "logs.saved": "Guardado junto a tus descargas.",
     "logs.saveFailed": "No se pudo guardar el archivo. Copia el texto.",
     "logs.clear": "Vaciar",
+    "section.providers": "Proveedores",
     "section.behaviour": "Comportamiento",
     "section.translation": "Traducción",
     "section.look": "Apariencia",
@@ -1334,6 +1352,7 @@
     "apiKey.showWhy": "Elle restera visible dans les réglages du plugin jusqu'à ce que vous la masquiez ou les fermiez. Si vous n'avez pas vous-même cliqué sur l'œil à l'instant, laissez-la masquée : un autre plugin la demande peut-être.",
     "apiKey.keepHidden": "La laisser masquée",
     "model.name": "Modèle",
+    "model.recommended": "Modèle recommandé",
     "model.desc": "Consultez la liste actuelle des modèles du fournisseur et prenez-en un petit et rapide : la traduction demande de la vitesse, pas de la puissance de raisonnement",
     "baseUrl.name": "Adresse de l'API",
     "baseUrl.desc": "Adresse de n'importe quelle API compatible OpenAI, sans la partie /chat/completions, par exemple https://openrouter.ai/api/v1 ou https://api.openai.com/v1",
@@ -1358,7 +1377,7 @@
     "context.desc": "Envoie les derniers messages de la conversation avec chaque demande, pour que les réponses courtes comme « oui » ou « ça ne se colle pas » soient comprises correctement. Consomme un peu plus du quota du fournisseur",
     "formality.name": "Comment s'adresser aux gens",
     "formality.desc": "La plupart des langues ont une forme familière et une forme polie. Ce réglage décide laquelle utilisent vos messages traduits",
-    "formality.match": "Comme je l'ai fait (suivre ma propre formulation)",
+    "formality.match": "Comme dans l’original",
     "formality.informal": "Toujours tutoyer",
     "formality.formal": "Toujours vouvoyer",
     "panel.title": "AI Translate",
@@ -1373,6 +1392,7 @@
     "panel.thisChat": "cette conversation",
     "message.translatedFrom": "Traduit {language}",
     "message.hide": "Masquer",
+    "message.edited": "Message modifié. Traduisez-le à nouveau.",
     "message.youWrote": "vous avez écrit :",
     "message.correct": "Corriger",
     "message.fine": "il n'y a rien à corriger ici",
@@ -1498,6 +1518,7 @@
     "logs.saved": "Enregistré avec vos téléchargements.",
     "logs.saveFailed": "Le fichier n'a pas pu être enregistré. Copiez le texte.",
     "logs.clear": "Vider",
+    "section.providers": "Fournisseurs",
     "section.behaviour": "Comportement",
     "section.translation": "Traduction",
     "section.look": "Apparence",
@@ -1534,6 +1555,7 @@
     "apiKey.showWhy": "Ela ficará visível nas configurações do plugin até você ocultá-la ou fechá-las. Se você não acabou de clicar no olho ali, deixe-a oculta: outro plugin pode estar pedindo por ela.",
     "apiKey.keepHidden": "Deixar oculta",
     "model.name": "Modelo",
+    "model.recommended": "Modelo recomendado",
     "model.desc": "Veja a lista atual de modelos do provedor e escolha um pequeno e rápido: traduzir precisa de velocidade, não de capacidade de raciocínio",
     "baseUrl.name": "Endereço da API",
     "baseUrl.desc": "Endereço de qualquer API compatível com OpenAI, sem a parte /chat/completions, por exemplo https://openrouter.ai/api/v1 ou https://api.openai.com/v1",
@@ -1558,7 +1580,7 @@
     "context.desc": "Envia as últimas mensagens da conversa junto com cada pedido, para que respostas curtas como «sim» ou «não cola» sejam entendidas direito. Consome um pouco mais da cota do provedor",
     "formality.name": "Como se dirigir às pessoas",
     "formality.desc": "A maioria dos idiomas tem uma forma familiar e uma formal de tratamento. Aqui se escolhe qual as suas mensagens traduzidas usam",
-    "formality.match": "Do mesmo jeito que eu (seguir como escrevi)",
+    "formality.match": "Como eu escrevi",
     "formality.informal": "Sempre informal",
     "formality.formal": "Sempre formal",
     "panel.title": "AI Translate",
@@ -1573,6 +1595,7 @@
     "panel.thisChat": "esta conversa",
     "message.translatedFrom": "Traduzido {language}",
     "message.hide": "Ocultar",
+    "message.edited": "Mensagem editada. Traduza novamente.",
     "message.youWrote": "você escreveu:",
     "message.correct": "Corrigir",
     "message.fine": "não há nada a corrigir aqui",
@@ -1698,6 +1721,7 @@
     "logs.saved": "Salvo junto com seus downloads.",
     "logs.saveFailed": "Não deu para salvar o arquivo. Copie o texto.",
     "logs.clear": "Limpar",
+    "section.providers": "Provedores",
     "section.behaviour": "Comportamento",
     "section.translation": "Tradução",
     "section.look": "Aparência",
@@ -1734,6 +1758,7 @@
     "apiKey.showWhy": "隠すか設定を閉じるまで、プラグイン設定に表示されたままになります。いま自分でそこの目のボタンを押したのでなければ、表示しないでください。ほかのプラグインが求めているおそれがあります。",
     "apiKey.keepHidden": "表示しない",
     "model.name": "モデル",
+    "model.recommended": "推奨モデル",
     "model.desc": "プロバイダーの最新モデル一覧を確認し、小さくて速いものを選んでください。翻訳に必要なのは速さで、推論力ではありません",
     "baseUrl.name": "API アドレス",
     "baseUrl.desc": "OpenAI 互換の API ならどれでも使えます。アドレスに /chat/completions は含めません。例: https://openrouter.ai/api/v1、https://api.openai.com/v1",
@@ -1758,7 +1783,7 @@
     "context.desc": "会話の直近のメッセージをリクエストに添えるので、「うん」「貼れない」のような短い返事も正しく解釈されます。プロバイダーの使用量は少し増えます",
     "formality.name": "相手への話し方",
     "formality.desc": "多くの言語には親しい言い方と丁寧な言い方があります。翻訳された文章でどちらを使うかを選びます",
-    "formality.match": "自分と同じ（書いたとおりに合わせる）",
+    "formality.match": "書いたとおり",
     "formality.informal": "常に親しい言い方",
     "formality.formal": "常に丁寧な言い方",
     "panel.title": "AI Translate",
@@ -1773,6 +1798,7 @@
     "panel.thisChat": "このチャット",
     "message.translatedFrom": "{language} から翻訳",
     "message.hide": "隠す",
+    "message.edited": "メッセージが編集されました。もう一度翻訳してください。",
     "message.youWrote": "入力した文章:",
     "message.correct": "添削する",
     "message.fine": "直すところはありません",
@@ -1898,6 +1924,7 @@
     "logs.saved": "ダウンロードと同じ場所に保存しました。",
     "logs.saveFailed": "ファイルを保存できませんでした。文字をコピーしてください。",
     "logs.clear": "消去",
+    "section.providers": "プロバイダー",
     "section.behaviour": "動作",
     "section.translation": "翻訳",
     "section.look": "表示",
@@ -1934,6 +1961,7 @@
     "apiKey.showWhy": "它会一直显示在插件设置中，直到你将其隐藏或关闭设置。如果你刚才没有亲自点那里的眼睛图标，请保持隐藏：可能是其他插件在索取它。",
     "apiKey.keepHidden": "保持隐藏",
     "model.name": "模型",
+    "model.recommended": "推荐模型",
     "model.desc": "查看服务商当前的模型列表，挑一个小而快的：翻译需要的是速度，不是推理能力",
     "baseUrl.name": "API 地址",
     "baseUrl.desc": "任何兼容 OpenAI 的 API 的地址，不含 /chat/completions 部分，例如 https://openrouter.ai/api/v1 或 https://api.openai.com/v1",
@@ -1958,7 +1986,7 @@
     "context.desc": "随每次请求附上对话中最近的几条消息，这样「嗯」「贴不上去」之类的简短回复才能被正确理解。会多消耗一些服务商额度",
     "formality.name": "如何称呼对方",
     "formality.desc": "多数语言都有亲近和礼貌两种称呼方式。这里决定你的译文使用哪一种",
-    "formality.match": "和我一样（按我写的来）",
+    "formality.match": "按原文称呼",
     "formality.informal": "始终使用亲近称呼",
     "formality.formal": "始终使用礼貌称呼",
     "panel.title": "AI Translate",
@@ -1973,6 +2001,7 @@
     "panel.thisChat": "该聊天",
     "message.translatedFrom": "译自{language}",
     "message.hide": "隐藏",
+    "message.edited": "消息已编辑，请重新翻译。",
     "message.youWrote": "你写的是：",
     "message.correct": "纠正",
     "message.fine": "这里没有需要改的地方",
@@ -2098,6 +2127,7 @@
     "logs.saved": "已保存到下载的位置。",
     "logs.saveFailed": "文件保存不了。请改为复制文字。",
     "logs.clear": "清空",
+    "section.providers": "提供商",
     "section.behaviour": "行为",
     "section.translation": "翻译",
     "section.look": "外观",
@@ -2134,6 +2164,7 @@
     "apiKey.showWhy": "คีย์จะแสดงอยู่ในการตั้งค่าปลั๊กอินจนกว่าคุณจะซ่อนหรือปิดการตั้งค่า ถ้าคุณไม่ได้กดรูปตาตรงนั้นเองเมื่อสักครู่ ให้ซ่อนไว้ เพราะอาจเป็นปลั๊กอินอื่นที่ขอคีย์นี้",
     "apiKey.keepHidden": "ซ่อนไว้",
     "model.name": "โมเดล",
+    "model.recommended": "โมเดลที่แนะนำ",
     "model.desc": "ดูรายการโมเดลล่าสุดของผู้ให้บริการ แล้วเลือกตัวที่เล็กและเร็ว การแปลต้องการความเร็ว ไม่ใช่ความสามารถในการให้เหตุผล",
     "model.refresh": "รีเฟรชรายการ",
     "model.loading": "กำลังโหลดโมเดล…",
@@ -2173,7 +2204,7 @@
     "gender.female": "หญิง",
     "formality.name": "จะเรียกอีกฝ่ายอย่างไร",
     "formality.desc": "ภาษาส่วนใหญ่มีการเรียกแบบสนิทและแบบสุภาพ ตรงนี้เลือกว่าข้อความที่แปลแล้วจะใช้แบบไหน",
-    "formality.match": "เหมือนที่ฉันเขียน (ทำตามสำนวนของฉัน)",
+    "formality.match": "เหมือนที่ฉันเขียน",
     "formality.informal": "ใช้แบบสนิทเสมอ",
     "formality.formal": "ใช้แบบสุภาพเสมอ",
     "panel.title": "AI Translate",
@@ -2188,6 +2219,7 @@
     "panel.thisChat": "แชทนี้",
     "message.translatedFrom": "แปลจากภาษา{language}",
     "message.hide": "ซ่อน",
+    "message.edited": "ข้อความถูกแก้ไข โปรดแปลอีกครั้ง",
     "message.youWrote": "คุณเขียนว่า:",
     "message.correct": "แก้ให้",
     "message.fine": "ตรงนี้ไม่มีอะไรต้องแก้",
@@ -2298,6 +2330,7 @@
     "logs.saved": "บันทึกไว้ที่เดียวกับไฟล์ดาวน์โหลด",
     "logs.saveFailed": "บันทึกไฟล์ไม่สำเร็จ ให้คัดลอกข้อความแทน",
     "logs.clear": "ล้าง",
+    "section.providers": "ผู้ให้บริการ",
     "section.behaviour": "การทำงาน",
     "section.translation": "การแปล",
     "section.look": "การแสดงผล",
@@ -2334,6 +2367,7 @@
     "apiKey.showWhy": "Khoá sẽ hiện trong cài đặt của tiện ích cho đến khi bạn ẩn nó hoặc đóng cài đặt. Nếu bạn không vừa tự bấm vào hình con mắt ở đó, hãy để ẩn: có thể một tiện ích khác đang đòi khoá này.",
     "apiKey.keepHidden": "Để ẩn",
     "model.name": "Mô hình",
+    "model.recommended": "Mô hình được đề xuất",
     "model.desc": "Xem danh sách mô hình hiện có của nhà cung cấp và chọn một mô hình nhỏ, nhanh: dịch cần tốc độ chứ không cần khả năng suy luận",
     "model.refresh": "Tải lại danh sách",
     "model.loading": "Đang tải mô hình…",
@@ -2373,7 +2407,7 @@
     "gender.female": "Giống cái",
     "formality.name": "Cách xưng hô",
     "formality.desc": "Phần lớn ngôn ngữ có cách xưng hô thân mật và lịch sự. Ở đây bạn chọn cách nào sẽ dùng trong bản dịch tin nhắn của bạn",
-    "formality.match": "Giống như tôi đã viết",
+    "formality.match": "Như tôi đã viết",
     "formality.informal": "Luôn thân mật",
     "formality.formal": "Luôn lịch sự",
     "panel.title": "AI Translate",
@@ -2388,6 +2422,7 @@
     "panel.thisChat": "cuộc trò chuyện này",
     "message.translatedFrom": "Dịch từ tiếng {language}",
     "message.hide": "Ẩn",
+    "message.edited": "Tin nhắn đã được chỉnh sửa. Hãy dịch lại.",
     "message.youWrote": "bạn đã viết:",
     "message.correct": "Sửa lại",
     "message.fine": "ở đây không có gì cần sửa",
@@ -2498,6 +2533,7 @@
     "logs.saved": "Đã lưu cùng chỗ với các tệp tải về.",
     "logs.saveFailed": "Không lưu được tệp. Hãy sao chép đoạn chữ.",
     "logs.clear": "Xoá",
+    "section.providers": "Nhà cung cấp",
     "section.behaviour": "Hoạt động",
     "section.translation": "Bản dịch",
     "section.look": "Giao diện",
@@ -2534,6 +2570,7 @@
     "apiKey.showWhy": "Siz gizleyene ya da ayarları kapatana kadar eklenti ayarlarında görünür kalır. Göze az önce orada kendiniz basmadıysanız gizli bırakın: Onu başka bir eklenti istiyor olabilir.",
     "apiKey.keepHidden": "Gizli bırak",
     "model.name": "Model",
+    "model.recommended": "Önerilen model",
     "model.desc": "Sağlayıcının güncel model listesine bakıp küçük ve hızlı bir model seçin: çeviri hız ister, akıl yürütme gücü değil",
     "model.refresh": "Listeyi yenile",
     "model.loading": "Modeller yükleniyor…",
@@ -2573,7 +2610,7 @@
     "gender.female": "Dişil",
     "formality.name": "Karşınızdakine nasıl hitap edilsin",
     "formality.desc": "Çoğu dilde samimi ve resmi hitap biçimi vardır. Çevrilen mesajlarınızın hangisini kullanacağı burada seçilir",
-    "formality.match": "Benim yazdığım gibi (kendi üslubumu izle)",
+    "formality.match": "Yazdığım gibi",
     "formality.informal": "Her zaman samimi",
     "formality.formal": "Her zaman resmi",
     "panel.title": "AI Translate",
@@ -2588,6 +2625,7 @@
     "panel.thisChat": "bu sohbet",
     "message.translatedFrom": "{language} dilinden çevrildi",
     "message.hide": "Gizle",
+    "message.edited": "Mesaj düzenlendi. Yeniden çevirin.",
     "message.youWrote": "şunu yazdınız:",
     "message.correct": "Düzelt",
     "message.fine": "burada düzeltilecek bir şey yok",
@@ -2698,6 +2736,7 @@
     "logs.saved": "İndirilenlerin yanına kaydedildi.",
     "logs.saveFailed": "Dosya kaydedilemedi. Bunun yerine metni kopyalayın.",
     "logs.clear": "Temizle",
+    "section.providers": "Sağlayıcılar",
     "section.behaviour": "Davranış",
     "section.translation": "Çeviri",
     "section.look": "Görünüm",
@@ -2734,6 +2773,7 @@
     "apiKey.showWhy": "Kunci akan tetap terlihat di pengaturan plugin sampai Anda menyembunyikannya atau menutup pengaturan. Jika Anda tidak baru saja menekan ikon mata di sana sendiri, biarkan tersembunyi: mungkin plugin lain yang memintanya.",
     "apiKey.keepHidden": "Biarkan tersembunyi",
     "model.name": "Model",
+    "model.recommended": "Model yang direkomendasikan",
     "model.desc": "Periksa daftar model terbaru dari penyedia dan pilih yang kecil dan cepat: terjemahan butuh kecepatan, bukan kemampuan bernalar",
     "baseUrl.name": "URL dasar",
     "baseUrl.desc": "Alamat API apa pun yang kompatibel dengan OpenAI, tanpa bagian /chat/completions, misalnya https://openrouter.ai/api/v1 atau https://api.openai.com/v1",
@@ -2758,7 +2798,7 @@
     "context.desc": "Mengirim beberapa pesan terakhir dalam percakapan bersama setiap permintaan, sehingga balasan pendek seperti 'ya' atau 'nggak bisa ditempel' dipahami dengan benar. Memakai sedikit lebih banyak kuota penyedia",
     "formality.name": "Cara menyapa orang",
     "formality.desc": "Kebanyakan bahasa punya bentuk akrab dan bentuk sopan untuk 'kamu'. Ini menentukan mana yang dipakai pesan terjemahan Anda",
-    "formality.match": "Sama seperti saya (ikuti kata-kata saya)",
+    "formality.match": "Seperti tulisan saya",
     "formality.informal": "Selalu akrab",
     "formality.formal": "Selalu sopan",
     "panel.title": "AI Translate",
@@ -2773,6 +2813,7 @@
     "panel.thisChat": "obrolan ini",
     "message.translatedFrom": "Diterjemahkan dari {language}",
     "message.hide": "Sembunyikan",
+    "message.edited": "Pesan diedit. Terjemahkan lagi.",
     "message.youWrote": "Anda menulis:",
     "message.correct": "Koreksi",
     "message.fine": "tidak ada yang perlu dikoreksi di sini",
@@ -2898,6 +2939,7 @@
     "logs.saved": "Disimpan bersama unduhan Anda.",
     "logs.saveFailed": "Berkas tidak bisa disimpan. Salin saja teksnya.",
     "logs.clear": "Kosongkan",
+    "section.providers": "Penyedia",
     "section.behaviour": "Perilaku",
     "section.translation": "Terjemahan",
     "section.look": "Tampilan",
@@ -2934,6 +2976,7 @@
     "apiKey.showWhy": "سيبقى ظاهرًا في إعدادات الإضافة حتى تخفيه أو تغلقها. إن لم تكن قد ضغطت بنفسك على أيقونة العين هناك للتو، فأبقه مخفيًا: فقد تكون إضافة أخرى هي التي تطلبه.",
     "apiKey.keepHidden": "إبقاؤه مخفيًا",
     "model.name": "النموذج",
+    "model.recommended": "النموذج الموصى به",
     "model.desc": "راجع قائمة النماذج الحالية لدى المزوّد واختر نموذجًا سريعًا، فالترجمة تحتاج إلى السرعة لا إلى قدرة الاستدلال",
     "baseUrl.name": "عنوان URL الأساسي",
     "baseUrl.desc": "عنوان أي واجهة API متوافقة مع OpenAI، من دون الجزء ‎/chat/completions، مثلًا ‎https://openrouter.ai/api/v1 أو ‎https://api.openai.com/v1",
@@ -2958,7 +3001,7 @@
     "context.desc": "يرسل آخر بضع رسائل من المحادثة مع كل طلب، فتُفهم الردود القصيرة مثل «نعم» أو «لا يلصق» فهمًا صحيحًا. يستهلك قليلًا من حصة المزوّد",
     "formality.name": "كيف تخاطب الآخرين",
     "formality.desc": "في معظم اللغات صيغة ودّية وصيغة مهذّبة لضمير المخاطب. هذا يحدد أيّهما تستخدم رسائلك المترجمة",
-    "formality.match": "كما خاطبتُ أنا (اتبع صياغتي)",
+    "formality.match": "كما كتبتُ",
     "formality.informal": "دائمًا بصيغة ودّية",
     "formality.formal": "دائمًا بصيغة مهذّبة",
     "panel.title": "AI Translate",
@@ -2973,6 +3016,7 @@
     "panel.thisChat": "هذه المحادثة",
     "message.translatedFrom": "مترجم من {language}",
     "message.hide": "إخفاء",
+    "message.edited": "تم تعديل الرسالة. ترجمها مجددًا.",
     "message.youWrote": "ما كتبته:",
     "message.correct": "صحّح",
     "message.fine": "لا شيء هنا بحاجة إلى تصحيح",
@@ -3098,6 +3142,7 @@
     "logs.saved": "حُفظ مع تنزيلاتك.",
     "logs.saveFailed": "تعذّر حفظ الملف. انسخ النص بدلًا من ذلك.",
     "logs.clear": "مسح",
+    "section.providers": "المزوّدون",
     "section.behaviour": "السلوك",
     "section.translation": "الترجمة",
     "section.look": "المظهر",
@@ -3134,6 +3179,7 @@
     "apiKey.showWhy": "숨기거나 설정을 닫을 때까지 플러그인 설정에 표시됩니다. 방금 직접 그곳의 눈 아이콘을 누른 것이 아니라면 숨겨 두세요. 다른 플러그인이 키를 요청하는 것일 수 있습니다.",
     "apiKey.keepHidden": "숨겨 두기",
     "model.name": "모델",
+    "model.recommended": "추천 모델",
     "model.desc": "제공자의 최신 모델 목록에서 작고 빠른 모델을 고르세요. 번역에는 추론 능력보다 속도가 중요합니다",
     "baseUrl.name": "기본 주소",
     "baseUrl.desc": "OpenAI와 호환되는 API라면 무엇이든 됩니다. 주소에서 /chat/completions 부분은 빼고 적습니다. 예: https://openrouter.ai/api/v1, https://api.openai.com/v1",
@@ -3158,7 +3204,7 @@
     "context.desc": "대화의 최근 메시지 몇 개를 요청과 함께 보내서 '응'이나 '붙여넣기가 안 돼' 같은 짧은 답도 제대로 전달됩니다. 제공자의 한도를 조금 더 씁니다",
     "formality.name": "상대를 부르는 방식",
     "formality.desc": "대부분의 언어에는 친근한 '너'와 공손한 '당신'이 있습니다. 번역된 메시지가 어느 쪽을 쓸지 정합니다",
-    "formality.match": "내가 쓴 대로 (내 표현을 따름)",
+    "formality.match": "내가 쓴 대로",
     "formality.informal": "항상 친근하게",
     "formality.formal": "항상 공손하게",
     "panel.title": "AI Translate",
@@ -3173,6 +3219,7 @@
     "panel.thisChat": "이 채팅",
     "message.translatedFrom": "{language}에서 번역",
     "message.hide": "숨기기",
+    "message.edited": "메시지가 수정되었습니다. 다시 번역하세요.",
     "message.youWrote": "입력한 문장:",
     "message.correct": "교정하기",
     "message.fine": "고칠 곳이 없습니다",
@@ -3298,6 +3345,7 @@
     "logs.saved": "다운로드와 같은 곳에 저장했습니다.",
     "logs.saveFailed": "파일을 저장하지 못했습니다. 글을 복사해 주세요.",
     "logs.clear": "비우기",
+    "section.providers": "제공업체",
     "section.behaviour": "동작",
     "section.translation": "번역",
     "section.look": "표시",
@@ -4382,7 +4430,7 @@ IMPORTANT: your previous answer did not contain each placeholder (${tokens.join(
   }
 
   // ai-translate/core/version.ts
-  var VERSION = "0.3.0a";
+  var VERSION = "0.3.1a";
 
   // ai-translate/core/bridge.ts
   function desktop() {
@@ -5413,14 +5461,16 @@ IMPORTANT: your previous answer began with the code of ${target}, as if the mess
     if (cache.size >= CACHE_SIZE) cache.delete(cache.keys().next().value);
     cache.set(key, result);
   }
-  function answerKey(kind, first, model, target, context, mine, typed2) {
+  var endpointOf = (slot) => slot.provider === OTHER ? baseUrlOf(slot).replace(/\/+$/, "") : "";
+  var accountOf = (slot) => JSON.stringify([slot.id, slot.provider, endpointOf(slot)]);
+  var routesOf = (slots) => JSON.stringify(slots.map((slot) => [slot.provider, modelOf(slot), endpointOf(slot)]));
+  function answerKey(kind, routes, target, context, mine, typed2) {
     const { extraInstructions, formality } = config();
     return [
       kind,
       appName(),
       dialect().name,
-      first.provider,
-      model,
+      routes,
       target,
       extraInstructions,
       formality,
@@ -5566,12 +5616,12 @@ IMPORTANT: your previous answer began with the code of ${target}, as if the mess
   };
   var PACE_UNKNOWN = { base: 1e3, perChar: 1.5 };
   var paces = /* @__PURE__ */ new Map();
-  var paceOf = (slot) => paces.get(slot.id) ?? PACE_START[slot.provider] ?? PACE_UNKNOWN;
+  var paceOf = (slot) => paces.get(accountOf(slot)) ?? PACE_START[slot.provider] ?? PACE_UNKNOWN;
   function notePace(slot, chars, ms) {
     const pace = { ...paceOf(slot) };
     if (chars < 400) pace.base += (Math.max(0, ms - pace.perChar * chars) - pace.base) / 2;
     else pace.perChar += (Math.max(0, (ms - pace.base) / chars) - pace.perChar) / 2;
-    paces.set(slot.id, pace);
+    paces.set(accountOf(slot), pace);
   }
   var expectedMs = (slot, chars) => paceOf(slot).base + paceOf(slot).perChar * chars;
   function askerFor(kind, text, signal, patience = MAX_WAIT_MS) {
@@ -5582,9 +5632,11 @@ IMPORTANT: your previous answer began with the code of ${target}, as if the mess
     if (!hasKey(first)) throw fail("error.noKey", { provider: firstName });
     if (!model) throw fail("error.noModel", { provider: firstName });
     const backups = slots.slice(1).filter(isReady);
+    const routes = routesOf([first, ...backups]);
+    const firstAccount = accountOf(first);
     const callProvider = async (slot, system, roomy = false) => {
       if (signal?.aborted) throw new Error(CANCELLED);
-      const id2 = slot.id;
+      const id2 = accountOf(slot);
       const key = keyOf(slot);
       const chosen = modelOf(slot);
       const chars = system.length + text.length;
@@ -5624,7 +5676,7 @@ IMPORTANT: your previous answer began with the code of ${target}, as if the mess
         `${slot.provider} ${chosen} answered ${status} in ${Date.now() - started} ms${spent}${route ? `, via ${route}` : ""}`,
         status === 200 ? void 0 : data
       );
-      return { slot: id2, provider: slot.provider, model: chosen, status, data, retryMs };
+      return { slot: slot.id, provider: slot.provider, model: chosen, status, data, retryMs };
     };
     let waited = 0;
     const waitOut = async (name, ms) => {
@@ -5636,7 +5688,7 @@ IMPORTANT: your previous answer began with the code of ${target}, as if the mess
     };
     const raw = async (system, roomy = false, why = "") => {
       if (why) record("info", kind, `asking again: ${why}`);
-      const cost = (slot) => estimateTokens(`${slot.id}|${kind}`, system.length + text.length);
+      const cost = (slot) => estimateTokens(`${accountOf(slot)}|${kind}`, system.length + text.length);
       const tried = /* @__PURE__ */ new Set();
       const askBackups = async () => {
         for (const slot of backups) {
@@ -5647,26 +5699,26 @@ IMPORTANT: your previous answer began with the code of ${target}, as if the mess
         }
         return void 0;
       };
-      const soonerBackup = (wait2) => backups.find((slot) => !tried.has(slot.id) && waitFor(slot.id, modelOf(slot), cost(slot)) === 0 && (waited + wait2 > patience || expectedMs(slot, text.length) < wait2 + expectedMs(first, text.length)));
+      const soonerBackup = (wait2) => backups.find((slot) => !tried.has(slot.id) && waitFor(accountOf(slot), modelOf(slot), cost(slot)) === 0 && (waited + wait2 > patience || expectedMs(slot, text.length) < wait2 + expectedMs(first, text.length)));
       let answer;
       let firstRefused;
-      const wait = waitFor(first.id, model, cost(first));
+      const wait = waitFor(firstAccount, model, cost(first));
       const sooner = wait > 0 ? soonerBackup(wait) : void 0;
       if (sooner) {
         tried.add(sooner.id);
         const second = await callProvider(sooner, system, roomy);
         if (second.status === 200) answer = second;
       }
-      const blocked = dayBlockedFor(first.id, model);
+      const blocked = dayBlockedFor(firstAccount, model);
       if (!answer && blocked > 0) {
         answer = await askBackups();
         if (!answer) throw fail("error.dailyLimit", { provider: firstName, model, wait: humanWait(blocked) });
       }
       if (!answer) {
-        await waitOut(firstName, waitFor(first.id, model, cost(first)));
+        await waitOut(firstName, waitFor(firstAccount, model, cost(first)));
         answer = await callProvider(first, system, roomy);
         if (answer.status === 429) {
-          const again = Math.max(readLimit(answer.data, answer.retryMs).waitMs ?? 0, waitFor(first.id, model, cost(first)));
+          const again = Math.max(readLimit(answer.data, answer.retryMs).waitMs ?? 0, waitFor(firstAccount, model, cost(first)));
           if (!soonerBackup(again) && await waitOut(firstName, again))
             answer = await callProvider(first, system, roomy);
         }
@@ -5685,12 +5737,12 @@ IMPORTANT: your previous answer began with the code of ${target}, as if the mess
           firstRefused.status,
           firstRefused.status === 429 ? readLimit(firstRefused.data).scope : ""
         ].join("|");
-        const said = passedOver.get(first.id) ?? /* @__PURE__ */ new Set();
+        const said = passedOver.get(firstAccount) ?? /* @__PURE__ */ new Set();
         if (!said.has(why2)) {
-          passedOver.set(first.id, said.add(why2));
+          passedOver.set(firstAccount, said.add(why2));
           notify(refusal(firstRefused, firstName), "message");
         }
-      } else if (answer.slot === first.id && answer.status === 200) passedOver.delete(first.id);
+      } else if (answer.slot === first.id && answer.status === 200) passedOver.delete(firstAccount);
       const { status, data, provider: usedProvider, slot: usedSlot } = answer;
       if (status !== 200) throw refusal(answer, slotName(slots.find((slot) => slot.id === usedSlot) ?? first));
       const out = extractText(usedProvider, data);
@@ -5701,7 +5753,7 @@ IMPORTANT: your previous answer began with the code of ${target}, as if the mess
       if (!out) throw fail("error.empty", { details: data.slice(0, 300) });
       return out;
     };
-    return { first, model, raw };
+    return { first, model, routes, raw };
   }
   function translate(kind, typed2, context = "", mine = false, signal) {
     return translateWaiting(kind, typed2, context, mine, signal, MAX_WAIT_MS);
@@ -5713,10 +5765,10 @@ IMPORTANT: your previous answer began with the code of ${target}, as if the mess
       return { text: kept2.restore(text) ?? typed2 };
     await keysSettled();
     const asking = askerFor(kind, text, signal, patience);
-    const { first, model } = asking;
+    const { routes } = asking;
     const target = kind === "sent" || kind === "correct" ? config().sentLanguage : config().receivedLanguage;
     const shareOf = (answer) => scriptShare(answer, target, text);
-    const cacheKey = answerKey(kind, first, model, target, context, mine, typed2);
+    const cacheKey = answerKey(kind, routes, target, context, mine, typed2);
     const hit = cache.get(cacheKey);
     if (hit !== void 0) return hit;
     const lines2 = lineCount(text);
@@ -5869,7 +5921,7 @@ IMPORTANT: your previous answer lost the capital letters the writer typed. The w
     const target = config().receivedLanguage;
     const glossary = glossaryKeeps();
     await keysSettled();
-    const { first, model } = askerFor("received", "", signal);
+    const { routes } = askerFor("received", "", signal);
     const pending = [];
     const alone = [];
     for (const item of items.slice(0, BATCH_MOST)) {
@@ -5879,7 +5931,7 @@ IMPORTANT: your previous answer lost the capital letters the writer typed. The w
         continue;
       }
       const context = collectContext(channelId, item.id, item.author, { kind: "received", text: item.text });
-      const key = answerKey("received", first, model, target, context, false, item.text);
+      const key = answerKey("received", routes, target, context, false, item.text);
       const hit = cache.get(key);
       if (hit) {
         show(item.id, hit);
@@ -5902,7 +5954,16 @@ In message ${n + 1}: ${item.kept.note().trimStart()}`) + (lines2 > 1 ? `
 Message ${n + 1} is written on ${lines2} separate lines. Its translation must be on ${lines2} lines too, broken in the same places.` : "");
       }).join("");
       const system = incomingPrompt(target, false, true) + messageRules("received", written, has).replace("For this message in particular:", "For these messages in particular:") + notes2 + collectContext(channelId, batch[0].id, void 0, { kind: "received" }) + readerLine(channelId, true);
-      const answer = await askerFor("received", text, signal, BATCH_WAIT_MS).raw(system);
+      const asking = askerFor("received", text, signal, BATCH_WAIT_MS);
+      const cacheable = new Set(batch.filter((item) => item.key === answerKey(
+        "received",
+        asking.routes,
+        target,
+        collectContext(channelId, item.id, item.author, { kind: "received", text: item.text }),
+        false,
+        item.text
+      )));
+      const answer = await asking.raw(system);
       const parts = splitBatch(answer, batch.length);
       const missing2 = [];
       const unsure = [];
@@ -5912,7 +5973,7 @@ Message ${n + 1} is written on ${lines2} separate lines. Its translation must be
         const result = readBatchItem(item, part, target);
         if (result === void 0) return void unsure.push(item);
         if (result === null) return;
-        remember(item.key, result);
+        if (cacheable.has(item)) remember(item.key, result);
         show(item.id, result);
       });
       if (missing2.length || unsure.length)
@@ -7010,11 +7071,15 @@ ${sent}`;
     void askForCorrection(chatId, out?.text ?? text);
     return out;
   }
-  async function translateOutgoing(chatId, text, entities) {
-    if (!wouldTranslate(chatId, text, entities)) return void 0;
+  function outgoingKey(chatId, text, entities) {
     const c = config();
-    const first = readSlots()[0];
-    const key = JSON.stringify([
+    const [first, ...backups] = readSlots();
+    const routes = [first, ...backups.filter(isReady)].map((slot) => [
+      slot.provider,
+      modelOf(slot),
+      slot.provider === OTHER ? baseUrlOf(slot).replace(/\/+$/, "") : ""
+    ]);
+    return JSON.stringify([
       chatId,
       c.sentLanguage,
       c.extraInstructions,
@@ -7022,11 +7087,16 @@ ${sent}`;
       c.gender,
       c.glossary,
       c.useContext,
-      first.provider,
-      modelOf(first),
+      hasKey(first),
+      routes,
       text,
       entities.map((e) => [e.kind, e.offset, e.length, e.url, e.userId, e.documentId, e.language])
     ]);
+  }
+  async function translateOutgoing(chatId, text, entities) {
+    if (!wouldTranslate(chatId, text, entities)) return void 0;
+    await keysSettled();
+    const key = outgoingKey(chatId, text, entities);
     const known = remembered.get(key);
     if (known) return known;
     let waiting2 = inFlight.get(key);
@@ -7037,7 +7107,7 @@ ${sent}`;
         try {
           const result = await translateInTime(marked.marked, collectContext(chatId, void 0, void 0, { kind: "sent", text: marked.marked }));
           const back = marked.back(result.text);
-          remember2(key, back);
+          if (key === outgoingKey(chatId, text, entities)) remember2(key, back);
           noteUnder(chatId, back.text, { kind: "original", text, entities });
           return back;
         } catch (e) {
@@ -7055,8 +7125,8 @@ ${sent}`;
   }
 
   // src/version.ts
-  var SCRIPT_VERSION = `${VERSION}.${25}`;
-  var BUILD_NAME = `${VERSION} (${"4d5dde9"}-${25})`;
+  var SCRIPT_VERSION = `${VERSION}.${26}`;
+  var BUILD_NAME = `${VERSION} (${"f9756c0"}-${26})`;
 
   // src/feedback.ts
   var PROJECT_PAGE = "https://github.com/mozumidesu/ai-translate-telegram";
