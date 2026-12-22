@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name            AI Translate
 // @description     Unofficial. Translates your messages on Telegram Web before they are sent, and other people's when you ask, with an AI provider and your own API key
-// @version         0.3.0a.24
+// @version         0.3.0a.25
 // @author          mozumidesu
 // @namespace       https://github.com/mozumidesu/ai-translate-telegram
 // @homepageURL     https://github.com/mozumidesu/ai-translate-telegram
@@ -7012,9 +7012,18 @@ ${sent}`;
   }
   async function translateOutgoing(chatId, text, entities) {
     if (!wouldTranslate(chatId, text, entities)) return void 0;
+    const c = config();
+    const first = readSlots()[0];
     const key = JSON.stringify([
       chatId,
-      String(config().sentLanguage),
+      c.sentLanguage,
+      c.extraInstructions,
+      c.formality,
+      c.gender,
+      c.glossary,
+      c.useContext,
+      first.provider,
+      modelOf(first),
       text,
       entities.map((e) => [e.kind, e.offset, e.length, e.url, e.userId, e.documentId, e.language])
     ]);
@@ -7046,8 +7055,8 @@ ${sent}`;
   }
 
   // src/version.ts
-  var SCRIPT_VERSION = `${VERSION}.${24}`;
-  var BUILD_NAME = `${VERSION} (${"4d5dde9"}-${24})`;
+  var SCRIPT_VERSION = `${VERSION}.${25}`;
+  var BUILD_NAME = `${VERSION} (${"4d5dde9"}-${25})`;
 
   // src/feedback.ts
   var PROJECT_PAGE = "https://github.com/mozumidesu/ai-translate-telegram";

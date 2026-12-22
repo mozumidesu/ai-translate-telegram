@@ -310,4 +310,30 @@ check("a user's chat is one-to-one, a bot's too", [host.isDirect("5001"), host.i
 check("a group, a channel and your own Saved Messages are not",
     [host.isDirect("-55"), host.isDirect(A.chat.id), host.isDirect("4242")], [false, false, false]);
 
+reset();
+provider.reply = () => "[ru] Original style";
+const stylePhrase = "договоримся о встрече послезавтра";
+worker.postMessage({payloads:[A.typed(stylePhrase)]});
+await settle();
+store["ai-translate-settings"].extraInstructions = "Use a formal register";
+provider.reply = () => "[ru] New style";
+worker.postMessage({payloads:[A.typed(stylePhrase)]});
+await settle();
+check("Web A: changed style affects repeated outgoing message", [provider.asked.length,worker.sent.map(m=>m.payloads[0].args[0].text)], [2,["original style","new style"]]);
+worker.postMessage({payloads:[A.typed(stylePhrase)]});
+await settle();
+check("Web A: unchanged style deduplicates",[provider.asked.length,worker.sent.at(-1)?.payloads[0].args[0].text],[2,"new style"]);
+
+reset();
+store["ai-translate-settings"].useContext=true;
+provider.reply=()=>"[ru] paid context translation";
+const paidText="оплатим позднее в этот раз";
+worker.postMessage({payloads:[A.paidLocal(paidText)]});
+await settle();
+readAnswer({payloads:[{type:"updates",updates:[{"@type":"newMessage",chatId:A.chat.id,id:9901,message:{id:9901,chatId:A.chat.id,senderId:"4242",isOutgoing:true,content:{text:{text:"paid context translation"}}}}]}]});
+provider.reply=()=>"[ru] translation with changed context";
+worker.postMessage({payloads:[A.paidSend(paidText,{id:9901})]});
+await settle();
+check("paid preview context changes without a duplicate call",[provider.asked.length,worker.sent.map(m=>m.payloads[0].args[0].text)],[1,["paid context translation","paid context translation"]]);
+store["ai-translate-settings"].useContext=false;
 done();

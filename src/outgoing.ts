@@ -14,6 +14,7 @@ import { config } from "../ai-translate/core/host";
 import { keepPieces } from "../ai-translate/core/keep";
 import { looksLikeOwnAttempt } from "../ai-translate/core/learn";
 import { t } from "../ai-translate/core/locales";
+import { modelOf, readSlots } from "../ai-translate/core/slots";
 import { collectContext, isJustAName, isNotWorthTranslating, notify, scriptShare, translate } from "../ai-translate/core/translate";
 import { type Entity, type Formatted, toMarked } from "./formatted";
 import { askForCorrection } from "./learn";
@@ -124,7 +125,10 @@ export async function translateOutgoing(chatId: string, text: string, entities: 
     if (!wouldTranslate(chatId, text, entities)) return undefined;
 
     // Whatever changes the answer, or what goes back with it: the language, a link's address, whom a mention names.
-    const key = JSON.stringify([chatId, String(config().sentLanguage), text,
+    const c = config();
+    const first = readSlots()[0];
+    const key = JSON.stringify([chatId, c.sentLanguage, c.extraInstructions, c.formality, c.gender, c.glossary, c.useContext,
+        first.provider, modelOf(first), text,
         entities.map(e => [e.kind, e.offset, e.length, e.url, e.userId, e.documentId, e.language])]);
     const known = remembered.get(key);
     if (known) return known;

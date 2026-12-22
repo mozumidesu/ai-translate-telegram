@@ -260,4 +260,17 @@ check("a user's chat is one-to-one, and a channel and your own Saved Messages ar
     ["5001", "-1001234567890", "-55", "4242"].map(id => host.isDirect(id)), [true, false, false, false]);
 check("the chat's name, for the panel", webK.chatTitle("-1001234567890"), "Book club");
 
+reset();
+provider.reply = () => "[ru] Original style";
+const stylePhrase = "договоримся о встрече послезавтра";
+await K.type(stylePhrase);
+await settle();
+store["ai-translate-settings"].extraInstructions = "Use a formal register";
+provider.reply = () => "[ru] New style";
+await K.type(stylePhrase);
+await settle();
+check("Web K: changed style affects repeated outgoing message",[provider.asked.length,sent().map(m=>m.args[0].text)],[2,["original style","new style"]]);
+await K.type(stylePhrase);
+await settle();
+check("Web K: unchanged style deduplicates",[provider.asked.length,sent().at(-1)?.args[0].text],[2,"new style"]);
 done();
